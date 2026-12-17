@@ -252,7 +252,7 @@ for(const [p,kind] of [["m","sv"],["em","etc"]])run(p+"Save",async()=>{
   const list=[...$(p+"File").files],text=$(p+"Text").value.trim();if(!text&&!list.length)return;
   const no=data.cases.find(c=>c.id===$(p+"Case").value)?.no,tag=no?`[${no}] `:"";
   let files=list.map(f=>({name:tag+f.name}));
-  if(live&&list.length){if(Date.now()>exp)await signIn();const dir=await folderId();files=[];for(const f of list)f.title=tag+f.name;files.push({...await upload(f,dir),name:f.title})}
+  if(live&&list.length){if(Date.now()>exp)await signIn();const dir=await folderId();files=[];for(const f of list){f.title=tag+f.name;files.push({...await upload(f,dir),name:f.title})}}
   const audio=list.filter(isAudio);
   const memo={id:uid(),kind,at:Date.now(),date:today(),caseId:$(p+"Case").value,text,files,ai:[],pending:audio.map(f=>tag+f.name)};
   await put("memos",memo);$(p+"Text").value=$(p+"File").value="";
