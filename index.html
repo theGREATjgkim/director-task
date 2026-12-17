@@ -42,6 +42,19 @@ dialog::backdrop{background:rgba(15,30,27,.6);backdrop-filter:blur(7px)}
 @media print{@page{size:A4 landscape;margin:10mm}body{display:block}body>:not(#reg){display:none!important}#reg{position:static;padding:0}#reg button{display:none}}
 @media(min-width:1200px){main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,calc(50vh - 31px));grid-auto-flow:column}}
 @media(max-width:800px){body{display:block}header{width:auto;height:auto;position:static;flex-direction:row}h1{width:100%;margin:0}main{grid-auto-rows:auto}}
+main .item.cs{font-size:16px;line-height:1.45}.cs small,.cs .sm,.cs label{font-size:14px}
+#cdlg{--a:#8a2d3b;--s:#faf3f4;width:min(700px,94vw);padding:20px;color:#1d2725;border-top:6px solid var(--a);font-size:15px}
+#cdlg[data-kind=etc]{--a:#1f4e79;--s:#f2f6fa}
+#cdlg input,#cdlg textarea,#cdlg button{border-color:#c5d0ce;border-radius:6px}#cdlg .go{background:var(--a);border-color:var(--a);color:#fff}
+#cdlg .info{background:#fff;border:1.5px solid var(--a);border-radius:8px;padding:0 12px;margin-bottom:12px}#cdlg .info[open]{padding-bottom:12px}
+#cdlg .info>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;margin:0 -12px;padding:11px 12px;background:var(--s);color:var(--a);font:700 17px "Noto Serif KR",serif}
+#cdlg .info>summary::-webkit-details-marker{display:none}
+#cdlg .info>summary::after{content:"열기 ▼";font:600 12px "Noto Sans KR",sans-serif;background:var(--a);color:#fff;border-radius:20px;padding:3px 11px}
+#cdlg .info[open]>summary{margin-bottom:10px}#cdlg .info[open]>summary::after{content:"닫기 ▲"}
+#cdlg .info .item{border-top:1px solid #d8dfdd;padding:10px 0;white-space:pre-wrap}
+#cdlg .ph{border:1px solid #d8dfdd;border-left:0;border-right:0;border-top:2px solid var(--a);border-radius:0}#cdlg .ph summary{background:var(--s);color:var(--a)}
+#cdlg .step.ok{background:#f1f7f5;color:#47665c}#cdlg .step.cur{background:var(--s);box-shadow:inset 0 0 0 2px var(--a)}
+#cdlg [data-del]{margin-left:auto;background:#fff;color:#9b1c1c;border-color:#d9a0a0}
 </style></head><body>
 <header><h1>생활상담부장 업무 보드</h1><div id="cnt"></div><span id="state"></span><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></header>
 <main>
@@ -49,11 +62,11 @@ dialog::backdrop{background:rgba(15,30,27,.6);backdrop-filter:blur(7px)}
  <div class="row"><button class="go" id="cNew">새 사안 접수</button></div><div id="cases"></div></section>
 <section><div class="top"><h2>학교폭력 메모</h2><button id="mView">저장된 메모 보기</button></div>
  <div class="row"><select id="mCase" class="caseSel grow" data-kind="sv"></select></div><textarea id="mText" placeholder="메모 내용"></textarea>
- <div class="row"><input type="file" id="mFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="mSave">메모 저장</button></div><small id="aiState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="recent"></div></section>
+ <div class="row"><input type="file" id="mFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="mSave">메모 저장</button></div><small id="aiState">음성파일은 저장 후 자동으로 전사·요약합니다.</small></section>
 <section><div class="top"><h2>기타 사안 처리현황</h2><button data-reg="etc">접수대장</button></div><div class="row"><button class="go" id="eNew">새 사안 접수</button></div><div id="eCases"></div></section>
 <section><div class="top"><h2>기타 메모</h2><button id="emView">저장된 메모 보기</button></div>
  <div class="row"><select id="emCase" class="caseSel grow" data-kind="etc"></select></div><textarea id="emText" placeholder="메모 내용"></textarea>
- <div class="row"><input type="file" id="emFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="emSave">메모 저장</button></div><small id="emState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="emRecent"></div></section>
+ <div class="row"><input type="file" id="emFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="emSave">메모 저장</button></div><small id="emState">음성파일은 저장 후 자동으로 전사·요약합니다.</small></section>
 <section><div class="top"><h2>교육·업무 진행 현황</h2></div>
  <div class="row"><input id="tName" class="grow" placeholder="업무명"><input type="date" id="tDate"><button class="go" id="tAdd">업무 추가</button></div><div id="tasks"></div></section>
 <section><div class="top"><h2>상담일지</h2><button id="lView">저장된 일지 보기</button></div>
@@ -65,9 +78,10 @@ dialog::backdrop{background:rgba(15,30,27,.6);backdrop-filter:blur(7px)}
 
 <dialog id="set"></dialog><div id="reg" hidden></div><dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
 
+<script src="config.js"></script>
 <script type="module">
-// ▼ Firebase 콘솔에서 복사한 설정을 붙여넣으세요. 비워 두면 '체험 모드'(이 기기에만 저장)
-const firebaseConfig = { apiKey:"", authDomain:"", projectId:"", appId:"" };
+// Firebase 설정은 config.js에서 읽습니다.
+const firebaseConfig = { apiKey:"", authDomain:"", projectId:"", appId:"", ...window.FIREBASE_CONFIG };
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -137,15 +151,15 @@ function caseList(el,k){
   const was=$(el).querySelector(".fin")?.open;
   $(el).innerHTML=(open.map(caseCard).join("")||"<small>진행 중인 사안이 없습니다.</small>")+(done.length?`<details class="fin" ${was?"open":""}><summary>완료 ${done.length}건</summary>${done.map(caseCard).join("")}</details>`:"");
 }
+const memoBody=x=>`<small>${x.date} | ${esc(caseName(x.caseId))} ${esc(x.who)}</small>\n${esc(x.text)}\n${(x.files||[]).map(v=>v.webViewLink?`<a href="${esc(v.webViewLink)}" target="_blank">${esc(v.name)}</a>`:esc(v.name)+" (체험 모드: 파일 미저장)").join("\n")}\n${(x.ai||[]).map(a=>`<b>요약 (${esc(a.name)})</b>\n${esc(a.summary)}\n<details><summary>전사문 보기</summary>${esc(a.transcript)}</details>`).join("")}`;
 function render(){
   document.querySelectorAll(".caseSel").forEach(s=>{const v=s.value;s.innerHTML=`<option value="">${s.id==="dFilter"?"전체":"사안번호 선택 안 함"}</option>`+data.cases.filter(c=>!s.dataset.kind||kindOf(c)===s.dataset.kind).map(c=>`<option value="${c.id}">${esc(c.no)}</option>`).join("");s.value=v});
   caseList("cases","sv");caseList("eCases","etc");
   $("tasks").innerHTML=[...data.tasks].sort((a,b)=>(a.status==="완료")-(b.status==="완료")||a.date.localeCompare(b.date)).map(t=>{const d=Math.round((new Date(t.date)-new Date(today()))/864e5),done=t.status==="완료";return `<div class="item row"><span class="grow">${esc(t.name)}<br><small class="${d<0&&!done?"late":""}">${t.date} ${done?"":d===0?"D-day":d>0?"D-"+d:"D+"+-d}</small></span><select data-status="${t.id}">${["예정","진행 중","완료"].map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select>${delBtn("tasks",t.id)}</div>`}).join("")||"<small>교육이나 업무를 예정일과 함께 추가하세요.</small>";
-  for(const [el,k] of [["recent","sv"],["emRecent","etc"]])$(el).innerHTML=data.memos.filter(m=>m.ai?.length&&kindOf(m)===k).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5).map(m=>`<div class="item"><small>${m.date} | ${esc(caseName(m.caseId))}</small>\n${m.ai.map(a=>`<b>${esc(a.name)}</b>\n${esc(a.summary)}`).join("\n")}</div>`).join("");
   const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
   $("cnt").innerHTML=`학교폭력 진행 <b>${left("sv")}</b><br>기타 진행 <b>${left("etc")}</b><br>남은 업무 <b>${data.tasks.filter(t=>t.status!=="완료").length}</b>`;
   const f=$("dFilter").value;
-  $("dList").innerHTML=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item"><small>${x.date} | ${esc(caseName(x.caseId))} ${esc(x.who)}</small>\n${esc(x.text)}\n${(x.files||[]).map(v=>v.webViewLink?`<a href="${esc(v.webViewLink)}" target="_blank">${esc(v.name)}</a>`:esc(v.name)+" (체험 모드: 파일 미저장)").join("\n")}\n${(x.ai||[]).map(a=>`<b>요약 (${esc(a.name)})</b>\n${esc(a.summary)}\n<details><summary>전사문 보기</summary>${esc(a.transcript)}</details>`).join("")}${x.pending?.length?`<button data-retry="${x.id}">전사 다시 시도</button> `:""}${delBtn(view,x.id)}</div>`).join("")||"<small>저장된 기록이 없습니다.</small>";
+  $("dList").innerHTML=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item">${memoBody(x)}${x.pending?.length?`<button data-retry="${x.id}">전사 다시 시도</button> `:""}${delBtn(view,x.id)}</div>`).join("")||"<small>저장된 기록이 없습니다.</small>";
 }
 
 document.addEventListener("click",e=>{
@@ -164,11 +178,16 @@ function paint(){
   const {list,pr,n,next}=state(editing),etc=kindOf(editing)==="etc",nm=names(editing);
   $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=list.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",8:"#f5dc92",12:"#cfe6b8",16:"#d9ccf3",19:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>list.indexOf(i)<n).length}/${ids.length})</summary>${ids.map(i=>{const k=list.indexOf(i);return `<div class="step ${k<n?"ok":k===n?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${k<n?"checked":""} ${k===n||k===n-1?"":"disabled"}> ${i+1}. ${nm[i]}</label><small>${k<n?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
 }
+function memoBox(c){
+  const m=data.memos.filter(x=>x.caseId===c.id).sort((a,b)=>(b.at||0)-(a.at||0));
+  return isNew?"":`<details class="info"><summary>사안 메모 (${m.length}건)</summary>${m.map(x=>`<div class="item">${memoBody(x)}</div>`).join("")||"<small>이 사안번호로 저장한 메모가 없습니다.</small>"}</details>`;
+}
 function openCase(c){
+  $("cdlg").dataset.kind=kindOf(c);
   editing=c;isNew=!c.no;const etc=kindOf(c)==="etc";
   const field=(id,label,v,type="text")=>`<label class="f">${label}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
   const area=(id,label,v,rows)=>`<label class="f">${label}<textarea id="${id}" rows="${rows}">${esc(v)}</textarea></label>`;
-  $("cdlg").innerHTML=`<details class="info" ${isNew?"open":""}><summary><b>사안 정보 ${esc(c.no)}</b></summary>`+field("eNo","사안번호",c.no)+field("eAt","접수일시",c.at,"datetime-local")+field("eV",etc?"관련 학생 (학년·반·이름)":"피해 학생 (학년·반·이름)",c.victim)+(etc?"":field("eO","가해 학생",c.offender))+area("eS",etc?"사안개요":"사건개요",c.summary,3)+area("eR",etc?"접수 내용":"신고 내용",c.report,5)+`<button class="go" id="eSave">사안 정보 저장</button></details><div id="ePr"></div>`+
+  $("cdlg").innerHTML=`<details class="info" ${isNew?"open":""}><summary>사안 상세정보 ${esc(c.no)}</summary>`+field("eNo","사안번호",c.no)+field("eAt","접수일시",c.at,"datetime-local")+field("eV",etc?"관련 학생 (학년·반·이름)":"피해 학생 (학년·반·이름)",c.victim)+(etc?"":field("eO","가해 학생",c.offender))+area("eS",etc?"사안개요":"사건개요",c.summary,3)+area("eR",etc?"접수 내용":"신고 내용",c.report,5)+`<button class="go" id="eSave">사안 정보 저장</button></details><div id="ePr"></div>`+memoBox(c)+
   (c.history?.length?`<details><summary>이전 진행 기록</summary>${c.history.map(h=>`<div>${h.date} ${esc(h.note)}</div>`).join("")}</details>`:"")+
   `<div class="row"><button id="eClose">닫기</button>${!isNew&&etc?'<button class="go" id="eConv">학폭 사안으로 전환</button>':""}${isNew?"":delBtn("cases",c.id)}</div>`;
   paint();$("cdlg").showModal();
