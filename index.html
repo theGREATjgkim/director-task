@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>생활상담부장 업무 보드</title>
 <style>
+@import url(https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;600;700&display=swap);
 :root{--bg:#e6ece9;--card:#fff;--ink:#17302b;--mute:#5d706b;--line:#cbd8d3;--main:#1f6f5c;--hot:#b4532a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Malgun Gothic",sans-serif}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:var(--ink);color:#fff}
@@ -22,41 +23,37 @@ dialog{width:min(640px,94vw);max-height:85vh;border:0;border-radius:10px;padding
 .step{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:7px 0}summary{cursor:pointer;padding:6px 0}
 .f{display:block;margin-bottom:8px}.f input,.f textarea{display:block;width:100%}
 .ov{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0}
-/* 파스텔 테마 */
-body{background:#fffdf9;color:#2b2a3a}header{background:#cfe8f7;color:#2b2a3a;margin:14px 14px 0;border-radius:18px}
-main section{--band:#f9c9b6;--soft:#fde8e0;background:var(--soft);border:0;border-radius:24px;padding:16px}
-main section:nth-child(3),main section:nth-child(4){--band:#cfe6b8;--soft:#ebf5e0}
-main section:nth-child(5){--band:#f5dc92;--soft:#fcf1cc}main section:nth-child(6){--band:#d9ccf3;--soft:#eee8fb}
-.top{margin:0 0 12px;align-items:center}h2{border:0;padding:0}
-input,select,textarea,button{border-radius:10px;border-color:var(--band,#b9d8ea)}button{font-weight:600}
-.go{background:var(--band,#cfe8f7);border-color:var(--band,#b9d8ea);color:#2b2a3a}.bar i{background:var(--band,#b9d8ea)}
-main .item{background:#fff;border:0;border-radius:14px;padding:12px;margin-bottom:8px}
-main .item.cs{padding:6px 10px;margin-bottom:5px;font-size:13px;line-height:1.35}
+/* C: 문서형 사이드바 */
+body{display:flex;background:#fff;color:#1d2725;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+header{width:200px;flex:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:24px 18px;background:#16302b;position:sticky;top:0;height:100vh}
+h1,h2,#dlg b{font-family:"Noto Serif KR",serif}h1{margin:0 0 16px;font-size:22px;word-break:keep-all}#cnt{line-height:2;margin-bottom:auto}
+header button{background:transparent;color:#fff;border-color:#789a91}#state{font-size:12px;overflow-wrap:anywhere}
+main{flex:1;min-width:0;gap:22px;padding:20px;grid-auto-rows:calc(50vh - 31px)}
+main section{--a:#8a2d3b;--s:#faf3f4;border:0;border-top:2px solid var(--a);border-radius:0;padding:12px 2px}
+main section:nth-child(3),main section:nth-child(4){--a:#1f4e79;--s:#f2f6fa}main section:nth-child(n+5){--a:#1f5c4a;--s:#f1f7f5}
+h2{border:0;padding:0;color:var(--a,inherit);font-size:17px}.top{align-items:center}.go{background:var(--a,#1f5c4a);border-color:var(--a,#1f5c4a);color:#fff}
+main .item{background:var(--s);border:1px solid #d8dfdd;border-radius:6px;padding:10px;margin-bottom:7px}main .item.cs{font-size:13px}
 .cl{display:flex;gap:8px;align-items:center;justify-content:space-between}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.sm{padding:0 8px;font-size:12px;flex:none}.cs .bar{height:3px;margin:3px 0 0}
-#cdlg{background:#fffdf9;color:#2b2a3a}
-#cdlg .info{background:#eef6fc;border:1.5px solid #b9d8ea;border-radius:14px;padding:4px 12px 10px;margin-bottom:10px}
-#cdlg .ph{border:1.5px solid var(--c);border-radius:14px;margin-bottom:8px;overflow:hidden}
-#cdlg .ph summary{background:var(--c);padding:8px 12px;font-weight:700}
-#cdlg .step{padding:8px 10px;background:#fff}#cdlg .step.ok{background:#eaf6e4;color:#4d5f45}
-#cdlg .step.cur{background:#fff4c7;font-weight:700;box-shadow:inset 0 0 0 2px #d9a514}
-#cdlg #eSave{background:#cfe8f7;border-color:#8fbfdc}#cdlg [data-del]{background:#fde3e3;border-color:#e9a9a9;color:#8c2f2f;margin-left:auto}
-.cs{cursor:pointer}main .item.cs:hover{box-shadow:0 0 0 2px var(--band)}
-main .cs .bar{height:7px;background:#e3e1ea;border-radius:9px;overflow:hidden}main .cs .bar i{background:#c2492a}
-main section:nth-child(3) .cs .bar i{background:#2f7d46}
-@media(min-width:1200px){main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,calc(50vh - 58px));grid-auto-rows:auto;grid-auto-flow:column}main section{min-height:320px}}
+.sm{padding:0 8px;font-size:12px;flex:none}.cs{cursor:pointer}.bar i{background:var(--a,#1f5c4a)}
+dialog::backdrop{background:rgba(15,30,27,.6);backdrop-filter:blur(7px)}
+#cdlg .info{background:#f2f6fa;border-radius:8px;padding:4px 12px 10px;margin-bottom:10px}#cdlg .ph summary{background:var(--c);padding:8px}#cdlg .step{padding:8px}#cdlg .step.ok{background:#eaf4e6}#cdlg .step.cur{background:#fff4c7}
+#set{width:min(460px,94vw)}
+#reg{position:fixed;inset:0;background:#fff;overflow:auto;padding:24px;z-index:9}#reg table{width:100%;border-collapse:collapse;font-size:12px}#reg th,#reg td{border:1px solid #555;padding:5px;vertical-align:top;white-space:pre-wrap}
+@media print{@page{size:A4 landscape;margin:10mm}body{display:block}body>:not(#reg){display:none!important}#reg{position:static;padding:0}#reg button{display:none}}
+@media(min-width:1200px){main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,calc(50vh - 31px));grid-auto-flow:column}}
+@media(max-width:800px){body{display:block}header{width:auto;height:auto;position:static;flex-direction:row}h1{width:100%;margin:0}main{grid-auto-rows:auto}}
 </style></head><body>
-<header><h1>생활상담부장 업무 보드</h1><span id="state"></span><button id="keyBtn">AI 키</button><button id="login">Google 로그인</button></header>
+<header><h1>생활상담부장 업무 보드</h1><div id="cnt"></div><span id="state"></span><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></header>
 <main>
-<section><div class="top"><h2>학교폭력 사안 처리현황</h2></div>
+<section><div class="top"><h2>학교폭력 사안 처리현황</h2><button data-reg="sv">접수대장</button></div>
  <div class="row"><button class="go" id="cNew">새 사안 접수</button></div><div id="cases"></div></section>
 <section><div class="top"><h2>학교폭력 메모</h2><button id="mView">저장된 메모 보기</button></div>
  <div class="row"><select id="mCase" class="caseSel grow" data-kind="sv"></select></div><textarea id="mText" placeholder="메모 내용"></textarea>
- <div class="row"><input type="file" id="mFile" multiple accept="image/*,audio/*,video/*"><button class="go" id="mSave">메모 저장</button></div><small id="aiState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="recent"></div></section>
-<section><div class="top"><h2>기타 사안 처리현황</h2></div><div class="row"><button class="go" id="eNew">새 사안 접수</button></div><div id="eCases"></div></section>
+ <div class="row"><input type="file" id="mFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="mSave">메모 저장</button></div><small id="aiState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="recent"></div></section>
+<section><div class="top"><h2>기타 사안 처리현황</h2><button data-reg="etc">접수대장</button></div><div class="row"><button class="go" id="eNew">새 사안 접수</button></div><div id="eCases"></div></section>
 <section><div class="top"><h2>기타 메모</h2><button id="emView">저장된 메모 보기</button></div>
  <div class="row"><select id="emCase" class="caseSel grow" data-kind="etc"></select></div><textarea id="emText" placeholder="메모 내용"></textarea>
- <div class="row"><input type="file" id="emFile" multiple accept="image/*,audio/*,video/*"><button class="go" id="emSave">메모 저장</button></div><small id="emState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="emRecent"></div></section>
+ <div class="row"><input type="file" id="emFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="emSave">메모 저장</button></div><small id="emState">음성파일은 저장 후 자동으로 전사·요약합니다.</small><div id="emRecent"></div></section>
 <section><div class="top"><h2>교육·업무 진행 현황</h2></div>
  <div class="row"><input id="tName" class="grow" placeholder="업무명"><input type="date" id="tDate"><button class="go" id="tAdd">업무 추가</button></div><div id="tasks"></div></section>
 <section><div class="top"><h2>상담일지</h2><button id="lView">저장된 일지 보기</button></div>
@@ -66,7 +63,7 @@ main section:nth-child(3) .cs .bar i{background:#2f7d46}
 </main>
 <dialog id="dlg"><div class="row"><b id="dTitle" class="grow"></b><select id="dFilter" class="caseSel"></select><button onclick="dlg.close()">닫기</button></div><div id="dList"></div></dialog>
 
-<dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
+<dialog id="set"></dialog><div id="reg" hidden></div><dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
 
 <script type="module">
 // ▼ Firebase 콘솔에서 복사한 설정을 붙여넣으세요. 비워 두면 '체험 모드'(이 기기에만 저장)
@@ -110,10 +107,10 @@ async function signIn(){
 }
 async function api(url,opt={}){
   const r=await fetch(url,{...opt,headers:{Authorization:"Bearer "+token,...opt.headers}});
-  if(!r.ok)throw new Error("드라이브 오류 "+r.status);return r;
+  if(!r.ok){if(r.status===401)exp=0;const t=await r.json().catch(()=>({}));throw new Error("드라이브 오류 "+r.status+" "+(t.error?.message||""))}return r;
 }
 async function folderId(){
-  const F="application/vnd.google-apps.folder",name="생활상담부장 업무 보드";
+  const F="application/vnd.google-apps.folder",name=cfg("folder","생활상담부장 업무 보드").replace(/'/g,"");
   const q=encodeURIComponent(`name='${name}' and mimeType='${F}' and trashed=false`);
   const found=(await (await api("https://www.googleapis.com/drive/v3/files?q="+q)).json()).files[0];
   if(found)return found.id;
@@ -121,7 +118,7 @@ async function folderId(){
   return (await r.json()).id;
 }
 async function upload(file,parent){
-  const s=await api("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,mimeType,webViewLink",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:`${today()}_${file.name}`,parents:[parent]})});
+  const s=await api("https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,name,mimeType,webViewLink",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:file.title||file.name,parents:[parent]})});
   return (await api(s.headers.get("Location"),{method:"PUT",body:file})).json();
 }
 
@@ -145,10 +142,19 @@ function render(){
   caseList("cases","sv");caseList("eCases","etc");
   $("tasks").innerHTML=[...data.tasks].sort((a,b)=>(a.status==="완료")-(b.status==="완료")||a.date.localeCompare(b.date)).map(t=>{const d=Math.round((new Date(t.date)-new Date(today()))/864e5),done=t.status==="완료";return `<div class="item row"><span class="grow">${esc(t.name)}<br><small class="${d<0&&!done?"late":""}">${t.date} ${done?"":d===0?"D-day":d>0?"D-"+d:"D+"+-d}</small></span><select data-status="${t.id}">${["예정","진행 중","완료"].map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select>${delBtn("tasks",t.id)}</div>`}).join("")||"<small>교육이나 업무를 예정일과 함께 추가하세요.</small>";
   for(const [el,k] of [["recent","sv"],["emRecent","etc"]])$(el).innerHTML=data.memos.filter(m=>m.ai?.length&&kindOf(m)===k).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,5).map(m=>`<div class="item"><small>${m.date} | ${esc(caseName(m.caseId))}</small>\n${m.ai.map(a=>`<b>${esc(a.name)}</b>\n${esc(a.summary)}`).join("\n")}</div>`).join("");
+  const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
+  $("cnt").innerHTML=`학교폭력 진행 <b>${left("sv")}</b><br>기타 진행 <b>${left("etc")}</b><br>남은 업무 <b>${data.tasks.filter(t=>t.status!=="완료").length}</b>`;
   const f=$("dFilter").value;
   $("dList").innerHTML=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item"><small>${x.date} | ${esc(caseName(x.caseId))} ${esc(x.who)}</small>\n${esc(x.text)}\n${(x.files||[]).map(v=>v.webViewLink?`<a href="${esc(v.webViewLink)}" target="_blank">${esc(v.name)}</a>`:esc(v.name)+" (체험 모드: 파일 미저장)").join("\n")}\n${(x.ai||[]).map(a=>`<b>요약 (${esc(a.name)})</b>\n${esc(a.summary)}\n<details><summary>전사문 보기</summary>${esc(a.transcript)}</details>`).join("")}${x.pending?.length?`<button data-retry="${x.id}">전사 다시 시도</button> `:""}${delBtn(view,x.id)}</div>`).join("")||"<small>저장된 기록이 없습니다.</small>";
 }
 
+document.addEventListener("click",e=>{
+  const k=e.target.dataset.reg;if(!k)return;
+  const etc=k==="etc",head=["연번","사안번호","접수일시",etc?"관련 학생":"피해 학생",...(etc?[]:["가해 학생"]),"개요","접수·신고 내용","진행 상황"];
+  const rows=data.cases.filter(c=>kindOf(c)===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")).map((c,i)=>{const {list,n,next}=state(c);return [i+1,c.no,(c.at||"").replace("T"," "),c.victim,...(etc?[]:[c.offender]),c.summary,c.report,next===undefined?"완료":n?`${names(c)[list[n-1]]} (${n}/${list.length})`:"접수 전"]});
+  $("reg").innerHTML=`<p><button onclick="print()">인쇄 / PDF 저장</button> <button onclick="reg.hidden=true">닫기</button></p><h2>${etc?"기타":"학교폭력"} 사안 접수대장</h2><p>출력일 ${today()} · 총 ${rows.length}건</p><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  $("reg").hidden=false;
+});
 const uid=()=>crypto.randomUUID();
 const need=()=>{if(live&&!user){alert("먼저 Google 로그인을 해주세요.");return true}};
 const run=(id,fn)=>$(id).onclick=async()=>{if(need())return;const b=$(id);b.disabled=true;try{await fn()}catch(e){alert("저장하지 못했습니다: "+e.message)}b.disabled=false};
@@ -164,11 +170,19 @@ function openCase(c){
   const area=(id,label,v,rows)=>`<label class="f">${label}<textarea id="${id}" rows="${rows}">${esc(v)}</textarea></label>`;
   $("cdlg").innerHTML=`<details class="info" ${isNew?"open":""}><summary><b>사안 정보 ${esc(c.no)}</b></summary>`+field("eNo","사안번호",c.no)+field("eAt","접수일시",c.at,"datetime-local")+field("eV",etc?"관련 학생 (학년·반·이름)":"피해 학생 (학년·반·이름)",c.victim)+(etc?"":field("eO","가해 학생",c.offender))+area("eS",etc?"사안개요":"사건개요",c.summary,3)+area("eR",etc?"접수 내용":"신고 내용",c.report,5)+`<button class="go" id="eSave">사안 정보 저장</button></details><div id="ePr"></div>`+
   (c.history?.length?`<details><summary>이전 진행 기록</summary>${c.history.map(h=>`<div>${h.date} ${esc(h.note)}</div>`).join("")}</details>`:"")+
-  `<div class="row"><button id="eClose">닫기</button>${isNew?"":delBtn("cases",c.id)}</div>`;
+  `<div class="row"><button id="eClose">닫기</button>${!isNew&&etc?'<button class="go" id="eConv">학폭 사안으로 전환</button>':""}${isNew?"":delBtn("cases",c.id)}</div>`;
   paint();$("cdlg").showModal();
   $("eClose").onclick=()=>$("cdlg").close();
+  if($("eConv"))$("eConv").onclick=async()=>{
+    if(!confirm("학교폭력 사안으로 전환할까요? 진행 단계는 처음부터 시작하며, 기존 단계는 이전 기록에 남습니다."))return;
+    const old=Object.entries(editing.prog||{}).filter(([,v])=>isOn(v)||v.note).map(([i,v])=>({date:(v.at||today()).slice(0,10),note:`[기타] ${ETC[i]} ${v.note||""}`}));
+    const n={...editing,kind:"sv",prog:{},history:[...(editing.history||[]),...old,{date:today(),note:"기타 사안에서 전환"}]};
+    try{await put("cases",n);for(const m of data.memos.filter(m=>m.caseId===n.id))await put("memos",{...m,kind:"sv"});$("cdlg").close();openCase(n)}catch(e){alert("전환하지 못했습니다: "+e.message)}
+  };
   run("eSave",async()=>{
-    const no=$("eNo").value.trim();if(!no)return alert("사안번호를 입력하세요.");
+    let no=$("eNo").value.trim();
+    if(!no&&kindOf(editing)==="etc"){const d=($("eAt").value||today()).slice(0,10).replaceAll("-","");no=d+"-"+(Math.max(0,...data.cases.filter(c=>c.no?.startsWith(d+"-")).map(c=>+c.no.slice(9)||0))+1);$("eNo").value=no}
+    if(!no)return alert("사안번호를 입력하세요.");
     editing={...editing,no,at:$("eAt").value,victim:$("eV").value,offender:$("eO")?.value||"",summary:$("eS").value,report:$("eR").value};
     await put("cases",editing);isNew=false;$("eSave").closest("details").open=false;paint();
   });
@@ -190,9 +204,19 @@ $("cdlg").onclick=e=>{
 $("cNew").onclick=()=>{if(!need())openCase({id:uid(),at:now(),history:[]})};
 $("eNew").onclick=()=>{if(!need())openCase({id:uid(),at:now(),history:[],kind:"etc"})};
 run("tAdd",async()=>{if(!$("tName").value||!$("tDate").value)return alert("업무명과 예정일을 입력하세요.");await put("tasks",{id:uid(),name:$("tName").value,date:$("tDate").value,status:"예정"});$("tName").value=""});
-const MODEL="gemini-3.8-flash", G="https://generativelanguage.googleapis.com";
+const cfg=(k,d="")=>{try{return localStorage.getItem(k)||d}catch{return d}};
+const G="https://generativelanguage.googleapis.com";
 const getKey=()=>{try{return localStorage.getItem("gkey")||""}catch{return ""}};
-$("keyBtn").onclick=()=>{const k=prompt("Gemini API 키 (이 기기에만 저장)",getKey());if(k!==null)try{localStorage.setItem("gkey",k.trim())}catch{alert("키를 저장하지 못했습니다.")}};
+$("keyBtn").onclick=()=>{
+  const f=(id,l,v,t="text")=>`<label class="f">${l}<input id="${id}" type="${t}" value="${esc(v)}"></label>`;
+  $("set").innerHTML=`<h2>관리 설정</h2><p><small>설정은 이 기기에만 저장됩니다.</small></p>`+f("sKey","Gemini API 키",getKey(),"password")+f("sModel","AI 모델",cfg("model","gemini-3.8-flash"))+f("sDir","드라이브 폴더 이름",cfg("folder","생활상담부장 업무 보드"))+`<div class="row"><button class="go" id="sSave">저장</button><button id="sDrive">드라이브 연결·확인</button><button id="sAi">AI 키 확인</button><button id="sFb">Firebase 설정</button><button id="sClose">닫기</button></div><p id="sMsg"></p>`;
+  const keep=()=>{try{for(const [k,id] of [["gkey","sKey"],["model","sModel"],["folder","sDir"]])localStorage.setItem(k,$(id).value.trim());return true}catch{$("sMsg").textContent="저장하지 못했습니다."}};
+  const test=fn=>async()=>{if(!keep())return;$("sMsg").textContent="확인 중";try{$("sMsg").textContent=await fn()}catch(e){$("sMsg").textContent="실패: "+e.message}};
+  $("sSave").onclick=()=>{if(keep())$("sMsg").textContent="저장했습니다."};
+  $("sDrive").onclick=test(async()=>{if(!live||!user)throw new Error("먼저 Google 로그인을 해주세요.");await signIn();await folderId();return "드라이브 연결됨"});
+  $("sAi").onclick=test(async()=>{await gem(`${G}/v1beta/models/${cfg("model","gemini-3.8-flash")}`);return "AI 키와 모델 확인됨"});
+  $("sFb").onclick=setup;$("sClose").onclick=()=>$("set").close();$("set").showModal();
+};
 const isAudio=f=>f.type.startsWith("audio/")||/\.(m4a|mp3|wav|aac|ogg|flac|amr)$/i.test(f.name);
 async function gem(url,opt={}){
   const r=await fetch(url,{...opt,headers:{"x-goog-api-key":getKey(),...opt.headers}});
@@ -204,7 +228,7 @@ async function transcribe(blob,name){
   let {file}=await (await gem(start.headers.get("x-goog-upload-url"),{method:"POST",headers:{"X-Goog-Upload-Offset":"0","X-Goog-Upload-Command":"upload, finalize"},body:blob})).json();
   try{
     for(let i=0;file.state==="PROCESSING"&&i<60;i++){await new Promise(r=>setTimeout(r,2000));file=await (await gem(`${G}/v1beta/${file.name}`)).json()}
-    const res=await (await gem(`${G}/v1beta/models/${MODEL}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{file_data:{mime_type:type,file_uri:file.uri}},{text:'이 녹음을 한국어로 처리해 JSON {"transcript":"","summary":""} 으로만 답하세요. transcript는 화자를 구분한 전사문입니다. summary는 핵심 내용과 후속 조치를 5줄 이내로 씁니다. 들리지 않는 부분은 [불명확]으로 표시하고 추측하지 마세요.'}]}],generationConfig:{responseMimeType:"application/json"}})})).json();
+    const res=await (await gem(`${G}/v1beta/models/${cfg("model","gemini-3.8-flash")}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{parts:[{file_data:{mime_type:type,file_uri:file.uri}},{text:'이 녹음을 한국어로 처리해 JSON {"transcript":"","summary":""} 으로만 답하세요. transcript는 화자를 구분한 전사문입니다. summary는 핵심 내용과 후속 조치를 5줄 이내로 씁니다. 들리지 않는 부분은 [불명확]으로 표시하고 추측하지 마세요.'}]}],generationConfig:{responseMimeType:"application/json"}})})).json();
     const out=JSON.parse(res.candidates[0].content.parts.map(p=>p.text||"").join(""));
     return {name,summary:out.summary,transcript:out.transcript};
   }finally{gem(`${G}/v1beta/${file.name}`,{method:"DELETE"}).catch(()=>{})}
@@ -218,7 +242,7 @@ async function process(memo,blobs){
       const f=memo.files.find(x=>x.name===name);
       const blob=blobs?.get(name)||await (await api(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`)).blob();
       const a=await transcribe(blob,name);
-      if(live){if(Date.now()>exp)await signIn();await upload(new File([`[요약]\n${a.summary}\n\n[전사문]\n${a.transcript}`],name+"_전사요약.txt",{type:"text/plain"}),await folderId())}
+      if(live){if(Date.now()>exp)await signIn();await upload(new File([`[요약]\n${a.summary}\n\n[전사문]\n${a.transcript}`],name+"_전사요약.txt",{type:"text/plain"}),await folderId()).catch(e=>alert("요약 파일의 드라이브 저장 실패: "+e.message))}
       memo.ai.push(a);memo.pending=memo.pending.filter(n=>n!==name);await put("memos",{...memo});
     }
     say("전사·요약을 저장했습니다.");
@@ -226,14 +250,15 @@ async function process(memo,blobs){
 }
 for(const [p,kind] of [["m","sv"],["em","etc"]])run(p+"Save",async()=>{
   const list=[...$(p+"File").files],text=$(p+"Text").value.trim();if(!text&&!list.length)return;
-  let files=list.map(f=>({name:f.name}));
-  if(live&&list.length){if(Date.now()>exp)await signIn();const dir=await folderId();files=[];for(const f of list)files.push({...await upload(f,dir),name:f.name})}
+  const no=data.cases.find(c=>c.id===$(p+"Case").value)?.no,tag=no?`[${no}] `:"";
+  let files=list.map(f=>({name:tag+f.name}));
+  if(live&&list.length){if(Date.now()>exp)await signIn();const dir=await folderId();files=[];for(const f of list)f.title=tag+f.name;files.push({...await upload(f,dir),name:f.title})}
   const audio=list.filter(isAudio);
-  const memo={id:uid(),kind,at:Date.now(),date:today(),caseId:$(p+"Case").value,text,files,ai:[],pending:audio.map(f=>f.name)};
+  const memo={id:uid(),kind,at:Date.now(),date:today(),caseId:$(p+"Case").value,text,files,ai:[],pending:audio.map(f=>tag+f.name)};
   await put("memos",memo);$(p+"Text").value=$(p+"File").value="";
   if(!audio.length)return alert("메모를 저장했습니다.");
   if(!getKey())return alert("메모는 저장했습니다. 전사하려면 'AI 키'를 입력한 뒤 저장된 메모에서 다시 시도하세요.");
-  await process(memo,new Map(audio.map(f=>[f.name,f])));
+  await process(memo,new Map(audio.map(f=>[tag+f.name,f])));
 });
 document.addEventListener("click",async e=>{
   const id=e.target.dataset.retry;if(!id)return;
