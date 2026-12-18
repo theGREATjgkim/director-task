@@ -4,6 +4,7 @@ const firebaseConfig = { apiKey:"", authDomain:"", projectId:"", appId:"", ...wi
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const today=()=>new Date().toLocaleDateString("sv-SE");
+const paintDate=()=>{const e=$("hDate");if(e)e.textContent=new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})};
 const okLink=u=>/^https:\/\/(drive|docs)\.google\.com\//.test(u||"");
 const STEPS=["접수대장 기록","피·가해 학생 상태확인","학교장 보고","학생작성 확인서","학부모작성 확인서","보호자 통보","피·가해 학생 분리 조치","교육지원청 유선 보고","조사일정 통보","교육지원청 공문 발송","조사일정 안내","사안조사 완료","관계조정 신청서 및 동의서 제출","학교장 자체해결 동의서","전담기구 회의 개최","전담기구 결과 보고","심의위원회 요청 공문 발송","심의위원회 개최 공문 접수","심의위원회 조치결과 공문 접수","조치완료","종결"];
 const PHASES=[["접수·초기대응",0,8],["사안조사",8,12],["관계조정·전담기구",12,16],["심의위원회",16,19],["조치·종결",19,21]];
@@ -66,7 +67,7 @@ async function autoRenew(){
   renewing=0;drvPaint();
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRenew()});
-setInterval(()=>{drvPaint();autoRenew()},30000);
+setInterval(()=>{drvPaint();autoRenew();paintDate()},30000);
 
 let put=async(type,o)=>{const a=data[type],i=a.findIndex(x=>x.id===o.id);i<0?a.push(o):a[i]=o;persist();render()};
 let del=async(type,id)=>{data[type]=data[type].filter(x=>x.id!==id);persist();render()};
@@ -121,7 +122,9 @@ function render(){
   const tWas=$("tasks").querySelector(".fin")?.open,openT=data.tasks.filter(t=>t.status!=="완료").sort((a,b)=>a.date.localeCompare(b.date)),doneT=data.tasks.filter(t=>t.status==="완료").sort((a,b)=>b.date.localeCompare(a.date));
   $("tasks").innerHTML=(openT.map(taskRow).join("")||`<small>${doneT.length?"진행 중인 업무가 없습니다.":"교육이나 업무를 예정일과 함께 추가하세요."}</small>`)+(doneT.length?`<details class="fin" ${tWas?"open":""}><summary>완료 ${doneT.length}건</summary>${doneT.map(taskRow).join("")}</details>`:"");
   const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
-  $("cnt").innerHTML=`학교폭력 진행 <b>${left("sv")}</b><br>기타 진행 <b>${left("etc")}</b><br>남은 업무 <b>${data.tasks.filter(t=>t.status!=="완료").length}</b>`;
+  const pill=(l,n)=>`<div class="pr"><span>${l}</span><b>${n}</b></div>`;
+  $("cnt").innerHTML=pill("학교폭력 진행",left("sv"))+pill("기타사안 진행",left("etc"))+pill("남은 업무",data.tasks.filter(t=>t.status!=="완료").length);
+  paintDate();
   const f=$("dFilter").value;
   const L=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date));
   $("dSub").textContent=`총 ${L.length}건`;

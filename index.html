@@ -102,8 +102,35 @@ main .tk .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow
 #cdlg .step.ok{background:#f6faf8;color:#47665c}
 #cdlg .step.cur{background:var(--s);box-shadow:inset 3px 0 0 var(--a);font-weight:600}
 #cdlg .step button{padding:2px 10px;font-size:12px;border-radius:5px;background:#fff}
+/* ===== 통일 디자인(C안) ===== */
+:root{--rad:8px;--bd:#cfd9d6;--side:#16302b}
+.hd h1{margin:0;font-size:22px;line-height:1.3}
+.bars{display:flex;gap:4px;margin-bottom:12px}.bars i{width:22px;height:4px;border-radius:2px}
+.bars i:nth-child(1){background:#f0a1ae}.bars i:nth-child(2){background:#8fbfee}.bars i:nth-child(3){background:#7fd6b2}
+#hDate{margin-top:6px;font-size:12px;font-weight:500;color:#a8c4bb}
+#cnt{display:flex;flex-direction:column;gap:8px;line-height:1.4;margin-top:8px;margin-bottom:auto}
+.pr{display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(255,255,255,.06);border-radius:var(--rad);padding:6px 8px 6px 12px;font-size:13px;color:#d9e8e3}
+.pr b{min-width:30px;height:26px;border-radius:13px;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.pr:nth-child(1) b{background:#a8404f}.pr:nth-child(2) b{background:#2d6aa6}.pr:nth-child(3) b{background:#2a8466}
+.hf{display:flex;flex-direction:column;gap:8px}
+header .hf button{width:100%;min-height:36px;padding:6px 12px;font-size:13px;font-weight:500;color:#e4efeb;background:rgba(255,255,255,.08);border:1px solid transparent;border-radius:var(--rad)}
+header .hf button:hover{background:rgba(255,255,255,.15)}
+header #login{background:#e8f1ee;color:var(--side);font-weight:700}header #login:hover{background:#fff}
+header #drv{text-align:left}#drv.on{border-color:#4fe39c}#drv.off{border-color:#f08a5a}
+#state{display:block;padding:0 2px;font-size:12px;color:#a8c4bb;overflow-wrap:anywhere}
+@media(max-width:800px){.hd,#cnt,.hf{flex:1 1 100%}#cnt{flex-direction:row;flex-wrap:wrap;margin:0}.pr{flex:1 1 140px}.hf{flex-direction:row;flex-wrap:wrap}.hf #state{flex:1 1 100%}.hf button{flex:1 1 30%;width:auto}}
+/* 본문 요소 통일 */
+main .top button{background:#fff;color:var(--a);border:1px solid var(--a);border-radius:var(--rad);font-size:13px;font-weight:600;padding:5px 11px}
+main .top button:hover{background:var(--s)}
+main input,main select,main textarea,dialog input,dialog select,dialog textarea{border:1px solid var(--bd);border-radius:var(--rad);background:#fff}
+main input:focus,main select:focus,main textarea:focus,dialog input:focus,dialog select:focus,dialog textarea:focus{outline:2px solid var(--a,#1f5c4a);outline-offset:-1px;border-color:var(--a,#1f5c4a)}
+.go,dialog .go{border-radius:var(--rad);font-weight:600}
+main .item{border-radius:var(--rad)}
+input[type=checkbox]{accent-color:var(--a,#1f5c4a)}
+#set{--a:var(--side)}#ndlg{--a:var(--side)}
+#set .row button,#ndlg button{border-radius:var(--rad)}
 </style></head><body>
-<header><h1>생활상담부장 업무 보드</h1><div id="cnt"></div><span id="state"></span><button id="drv" type="button" hidden></button><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></header>
+<header><div class="hd"><div class="bars"><i></i><i></i><i></i></div><h1>생활상담부장 업무 보드</h1><div id="hDate"></div></div><div id="cnt"></div><div class="hf"><span id="state"></span><button id="drv" type="button" hidden></button><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></div></header>
 <main>
 <section><div class="top"><h2>학교폭력 사안 처리현황</h2><button data-reg="sv">접수대장</button></div>
  <div class="row"><button class="go" id="cNew">새 사안 접수</button></div><div id="cases"></div></section>
