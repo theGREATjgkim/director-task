@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>생활상담부장 업무 보드</title>
 <style>
-@import url(https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&family=Noto+Sans+KR:wght@400;600;700&display=swap);
+@import url(https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap);
 :root{--bg:#e6ece9;--card:#fff;--ink:#17302b;--mute:#5d706b;--line:#cbd8d3;--main:#1f6f5c;--hot:#b4532a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Pretendard","Malgun Gothic",sans-serif}
 header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:var(--ink);color:#fff}
@@ -26,28 +26,31 @@ dialog{width:min(640px,94vw);max-height:85vh;border:0;border-radius:10px;padding
 /* C: 문서형 사이드바 */
 body{display:flex;background:#fff;color:#1d2725;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
 header{width:200px;flex:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:24px 18px;background:#16302b;position:sticky;top:0;height:100vh}
-h1,h2,#dlg b{font-family:"Noto Serif KR",serif}h1{margin:0 0 16px;font-size:22px;word-break:keep-all}#cnt{line-height:2;margin-bottom:auto}
+h1,h2,#dlg b{font-family:inherit}h1{margin:0 0 16px;font-size:22px;font-weight:800;word-break:keep-all}#cnt{line-height:2;margin-bottom:auto}
 header button{background:transparent;color:#fff;border-color:#789a91}#state{font-size:12px;overflow-wrap:anywhere}
 main{flex:1;min-width:0;gap:22px;padding:20px;grid-auto-rows:calc(50vh - 31px)}
 main section{--a:#8a2d3b;--s:#faf3f4;border:0;border-top:2px solid var(--a);border-radius:0;padding:12px 2px}
 main section:nth-child(3),main section:nth-child(4){--a:#1f4e79;--s:#f2f6fa}main section:nth-child(n+5){--a:#1f5c4a;--s:#f1f7f5}
-h2{border:0;padding:0;color:var(--a,inherit);font-size:17px}.top{align-items:center}.go{background:var(--a,#1f5c4a);border-color:var(--a,#1f5c4a);color:#fff}
+h2{border:0;padding:0;color:var(--a,inherit);font-size:21px;font-weight:800;letter-spacing:-.02em}.top{align-items:center}.go{background:var(--a,#1f5c4a);border-color:var(--a,#1f5c4a);color:#fff}
 main .item{background:var(--s);border:1px solid #d8dfdd;border-radius:6px;padding:10px;margin-bottom:7px}main .item.cs{font-size:13px}
 .cl{display:flex;gap:8px;align-items:center;justify-content:space-between}.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .sm{padding:0 8px;font-size:12px;flex:none}.cs{cursor:pointer}.bar i{background:var(--a,#1f5c4a)}
 dialog::backdrop{background:rgba(15,30,27,.6);backdrop-filter:blur(7px)}
 #cdlg .info{background:#f2f6fa;border-radius:8px;padding:4px 12px 10px;margin-bottom:10px}#cdlg .ph summary{background:var(--c);padding:8px}#cdlg .step{padding:8px}#cdlg .step.ok{background:#eaf4e6}#cdlg .step.cur{background:#fff4c7}
 #set{width:min(460px,94vw)}
-#reg{position:fixed;inset:0;background:#fff;overflow:auto;padding:24px;z-index:9}#reg table{width:100%;border-collapse:collapse;font-size:12px}#reg th,#reg td{border:1px solid #555;padding:5px;vertical-align:top;white-space:pre-wrap}
-@media print{@page{size:A4 landscape;margin:10mm}body{display:block}body>:not(#reg){display:none!important}#reg{position:static;padding:0}#reg button{display:none}}
+#reg{--a:#1f4e79;width:min(1100px,96vw);max-height:90vh;padding:0;border:0;border-radius:10px;overflow:auto;color:#1d2725}
+#reg[data-kind=sv]{--a:#8a2d3b}#reg .rb{padding:16px 20px 20px}#reg .tw{overflow-x:auto}
+#reg .mh .btns{display:flex;gap:8px;align-items:center;flex:none}#reg .mh button:not(.x){background:#fff;color:var(--a);border:0;font-weight:700}
+#reg table{width:100%;border-collapse:collapse;font-size:13px}#reg th,#reg td{border:1px solid #8a9a96;padding:6px 8px;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}#reg th{background:#eef2f1;white-space:nowrap}
+@media print{@page{size:A4 landscape;margin:10mm}body{display:block}body>:not(#reg){display:none!important}#reg{position:static;width:auto;max-height:none;overflow:visible;margin:0;border-radius:0}#reg::backdrop{display:none}#reg .mh{position:static;background:none!important;color:#000}#reg .btns{display:none!important}#reg .tw{overflow:visible}}
 @media(min-width:1200px){main{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,calc(50vh - 31px));grid-auto-flow:column}}
 @media(max-width:800px){body{display:block}header{width:auto;height:auto;position:static;flex-direction:row}h1{width:100%;margin:0}main{grid-auto-rows:auto}}
 main .item.cs{font-size:14px;line-height:1.45}.cs small,.cs .sm,.cs label{font-size:14px}
-#cdlg{--a:#8a2d3b;--s:#faf3f4;width:min(700px,94vw);padding:20px;color:#1d2725;border-top:6px solid var(--a);font-size:15px}
+#cdlg{--a:#8a2d3b;--s:#faf3f4;width:min(700px,94vw);padding:0;color:#1d2725;font-size:15px;overflow:auto;max-height:90vh}
 #cdlg[data-kind=etc]{--a:#1f4e79;--s:#f2f6fa}
 #cdlg input,#cdlg textarea,#cdlg button{border-color:#c5d0ce;border-radius:6px}#cdlg .go{background:var(--a);border-color:var(--a);color:#fff}
 #cdlg .info{background:#fff;border:1.5px solid var(--a);border-radius:8px;padding:0 12px;margin-bottom:12px}#cdlg .info[open]{padding-bottom:12px}
-#cdlg .info>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;margin:0 -12px;padding:11px 12px;background:var(--s);color:var(--a);font:700 17px "Noto Serif KR",serif}
+#cdlg .info>summary{display:flex;justify-content:space-between;align-items:center;list-style:none;margin:0 -12px;padding:11px 12px;background:var(--s);color:var(--a);font:700 16px "Noto Sans KR",sans-serif}
 #cdlg .info>summary::-webkit-details-marker{display:none}
 #cdlg .info>summary::after{content:"열기 ▼";font:600 12px "Noto Sans KR",sans-serif;background:var(--a);color:#fff;border-radius:20px;padding:3px 11px}
 #cdlg .info[open]>summary{margin-bottom:10px}#cdlg .info[open]>summary::after{content:"닫기 ▲"}
@@ -55,8 +58,31 @@ main .item.cs{font-size:14px;line-height:1.45}.cs small,.cs .sm,.cs label{font-s
 #cdlg .ph{border:1px solid #d8dfdd;border-left:0;border-right:0;border-top:2px solid var(--a);border-radius:0}#cdlg .ph summary{background:var(--s);color:var(--a)}
 #cdlg .step.ok{background:#f1f7f5;color:#47665c}#cdlg .step.cur{background:var(--s);box-shadow:inset 0 0 0 2px var(--a)}
 #cdlg [data-del]{margin-left:auto;background:#fff;color:#9b1c1c;border-color:#d9a0a0}
+/* 공통 모달 머리글·바닥글, 버튼 줄바꿈 방지 */
+button{white-space:nowrap}
+.mh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--a,#1f5c4a);color:#fff}
+.mh .tt{flex:1;min-width:0}.mh .mt{font-size:24px;font-weight:800;line-height:1.25;letter-spacing:-.02em;overflow-wrap:anywhere}
+.mh .ms{font-size:13px;opacity:.9;margin-top:2px;overflow-wrap:anywhere}
+.mh .x{flex:none;width:36px;height:36px;padding:0;font-size:18px;line-height:1;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:50%}
+.mbody{padding:18px 20px 10px}
+.mfoot{position:sticky;bottom:0;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:12px 20px;background:#fff;border-top:1px solid #d8dfdd}
+.mfoot button{flex:none}.mfoot [data-del]{margin-left:auto}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.g2{grid-template-columns:1fr}.mh .mt{font-size:21px}}
+#cdlg .f{font-weight:600;font-size:14px;color:#33413e}#cdlg .f input,#cdlg .f textarea{margin-top:4px;font-weight:400}
+#cdlg #ePr{margin-bottom:12px}#cdlg #ePr>p{margin:0 0 8px}#cdlg #ePr>p>b{font-size:17px;font-weight:800;color:var(--a)}
+#cdlg .step{gap:10px}#cdlg .step label{min-width:0;overflow-wrap:anywhere}#cdlg .step small{white-space:nowrap}
+#cdlg .info .item{font-size:14px}
+#ndlg{width:min(520px,94vw)}
+.item.row{flex-wrap:nowrap;align-items:center}.item.row select,.item.row button{flex:none}
+#dTitle{font-size:20px;font-weight:800}#dlg>.row{flex-wrap:nowrap;align-items:center}#dlg>.row select{min-width:0;max-width:42%}
+.acts{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+/* 드라이브 연결 상태 */
+#drv{text-align:left;font-size:13px;line-height:1.35;white-space:normal}#drv small{color:#cfe0da}
+#drv i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#8aa}
+#drv.on{border-color:#4fe39c}#drv.on i{background:#4fe39c}#drv.off{border-color:#f08a5a}#drv.off i{background:#f08a5a}
 </style></head><body>
-<header><h1>생활상담부장 업무 보드</h1><div id="cnt"></div><span id="state"></span><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></header>
+<header><h1>생활상담부장 업무 보드</h1><div id="cnt"></div><span id="state"></span><button id="drv" type="button" hidden></button><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></header>
 <main>
 <section><div class="top"><h2>학교폭력 사안 처리현황</h2><button data-reg="sv">접수대장</button></div>
  <div class="row"><button class="go" id="cNew">새 사안 접수</button></div><div id="cases"></div></section>
@@ -76,7 +102,7 @@ main .item.cs{font-size:14px;line-height:1.45}.cs small,.cs .sm,.cs label{font-s
 </main>
 <dialog id="dlg"><div class="row"><b id="dTitle" class="grow"></b><select id="dFilter" class="caseSel"></select><button onclick="dlg.close()">닫기</button></div><div id="dList"></div></dialog>
 
-<dialog id="set"></dialog><div id="reg" hidden></div><dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
+<dialog id="set"></dialog><dialog id="reg"></dialog><dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
 
 <script src="config.js"></script>
 <script type="module">
@@ -109,19 +135,55 @@ function setup(){
 }
 const HELP={"auth/unauthorized-domain":`Firebase 콘솔 > Authentication > 설정 > 승인된 도메인에 '${location.hostname}'을 추가하세요.`,"auth/operation-not-allowed":"Authentication > 로그인 방법에서 Google을 사용 설정하세요.","auth/configuration-not-found":"Firebase 콘솔에서 Authentication을 시작하고 Google 로그인을 켜세요.","auth/popup-blocked":"브라우저의 팝업 차단을 해제하세요.","auth/popup-closed-by-user":"로그인 창이 닫혔습니다. 다시 시도하세요.","auth/operation-not-supported-in-this-environment":"웹 주소(https)로 접속해 Chrome 또는 Safari에서 여세요."};
 let fb,auth,db,user,token="",exp=0,view="memos",memoKind="sv";
+const TK="dtok";
+const driveLeft=()=>Math.floor((exp-Date.now())/60000);
+const driveOn=()=>!!token&&driveLeft()>0;
+const driveText=()=>!live?"체험 모드(드라이브 사용 안 함)":!user?"로그인 필요":driveOn()?`연결됨 · 약 ${driveLeft()}분 남음`:"연결 안 됨 (눌러서 연결)";
+function drvPaint(){
+  const b=$("drv");if(!b)return;
+  if(!live||!user){b.hidden=true;return}
+  b.hidden=false;b.className=driveOn()?"on":"off";
+  b.innerHTML=driveOn()?`<i></i>드라이브 연결됨<br><small>${driveLeft()}분 남음</small>`:`<i></i>드라이브 연결 필요<br><small>눌러서 연결</small>`;
+}
+const setTok=(t,e)=>{token=t;exp=e;try{t?sessionStorage.setItem(TK,JSON.stringify({t,e})):sessionStorage.removeItem(TK)}catch{}drvPaint()};
+const GCID="949007993127-invmopsre9sq3mdparb5p60ldes9c7pn.apps.googleusercontent.com";
+const gisLoad=()=>new Promise((ok,no)=>{if(window.google?.accounts?.oauth2)return ok();const t=document.createElement("script");t.src="https://accounts.google.com/gsi/client";t.onload=ok;t.onerror=()=>no(new Error("구글 인증 스크립트를 불러오지 못했습니다."));document.head.appendChild(t)});
+async function gisToken(prompt){
+  await gisLoad();
+  const r=await new Promise((ok,no)=>{
+    const c=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:"https://www.googleapis.com/auth/drive.file",hint:user?.email||"",
+      callback:x=>x.error?no(new Error(x.error_description||x.error)):ok(x),error_callback:e=>no(new Error(e.type||"popup_error"))});
+    c.requestAccessToken({prompt});
+  });
+  setTok(r.access_token,Date.now()+(Number(r.expires_in||3600)-300)*1000);
+}
+// 드라이브 연결 보장: 먼저 조용히 갱신(prompt:none)을 시도하고, 안 되면 연결창을 띄움
+async function driveEnsure(){
+  if(driveOn())return;
+  try{await gisToken("none")}catch{await gisToken("")}
+}
+let renewing=0,lastTry=0;
+async function autoRenew(){
+  if(!live||!user||renewing||(driveOn()&&driveLeft()>6)||Date.now()-lastTry<60000)return;
+  renewing=1;lastTry=Date.now();
+  try{await gisToken("none")}catch{}
+  renewing=0;drvPaint();
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)autoRenew()});
+setInterval(()=>{drvPaint();autoRenew()},30000);
 
 let put=async(type,o)=>{const a=data[type],i=a.findIndex(x=>x.id===o.id);i<0?a.push(o):a[i]=o;persist();render()};
 let del=async(type,id)=>{data[type]=data[type].filter(x=>x.id!==id);persist();render()};
 const persist=()=>{try{localStorage.setItem("board",JSON.stringify(data))}catch{alert("저장 공간에 저장하지 못했습니다.")}};
 
 async function signIn(){
-  const p=new fb.GoogleAuthProvider();p.addScope("https://www.googleapis.com/auth/drive.file");
+  const p=new fb.GoogleAuthProvider();p.addScope("https://www.googleapis.com/auth/drive.file");if(user?.email)p.setCustomParameters({login_hint:user.email});
   const r=await fb.signInWithPopup(auth,p);
-  token=fb.GoogleAuthProvider.credentialFromResult(r).accessToken;exp=Date.now()+55*60000;
+  setTok(fb.GoogleAuthProvider.credentialFromResult(r).accessToken,Date.now()+55*60000);
 }
 async function api(url,opt={}){
   const r=await fetch(url,{...opt,headers:{Authorization:"Bearer "+token,...opt.headers}});
-  if(!r.ok){if(r.status===401)exp=0;const t=await r.json().catch(()=>({}));throw new Error("드라이브 오류 "+r.status+" "+(t.error?.message||""))}return r;
+  if(!r.ok){if(r.status===401)setTok("",0);const t=await r.json().catch(()=>({}));throw new Error("드라이브 오류 "+r.status+" "+(t.error?.message||""))}return r;
 }
 async function folderId(){
   const F="application/vnd.google-apps.folder",name=cfg("folder","생활상담부장 업무 보드").replace(/'/g,"");
@@ -159,21 +221,26 @@ function render(){
   const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
   $("cnt").innerHTML=`학교폭력 진행 <b>${left("sv")}</b><br>기타 진행 <b>${left("etc")}</b><br>남은 업무 <b>${data.tasks.filter(t=>t.status!=="완료").length}</b>`;
   const f=$("dFilter").value;
-  $("dList").innerHTML=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item">${memoBody(x)}${x.pending?.length?`<button data-retry="${x.id}">전사 다시 시도</button> `:""}${delBtn(view,x.id)}</div>`).join("")||"<small>저장된 기록이 없습니다.</small>";
+  $("dList").innerHTML=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="item">${memoBody(x)}<div class="acts">${x.pending?.length?`<button data-retry="${x.id}">전사 다시 시도</button>`:""}${delBtn(view,x.id)}</div></div>`).join("")||"<small>저장된 기록이 없습니다.</small>";
 }
 
 document.addEventListener("click",e=>{
   const k=e.target.dataset.reg;if(!k)return;
   const etc=k==="etc",head=["연번","사안번호","접수일시",etc?"관련 학생":"피해 학생",...(etc?[]:["가해 학생"]),"개요","접수·신고 내용","진행 상황"];
   const rows=data.cases.filter(c=>kindOf(c)===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")).map((c,i)=>{const {list,n,next}=state(c);return [i+1,c.no,(c.at||"").replace("T"," "),c.victim,...(etc?[]:[c.offender]),c.summary,c.report,next===undefined?"완료":n?`${names(c)[list[n-1]]} (${n}/${list.length})`:"접수 전"]});
-  $("reg").innerHTML=`<p><button onclick="print()">인쇄 / PDF 저장</button> <button onclick="reg.hidden=true">닫기</button></p><h2>${etc?"기타":"학교폭력"} 사안 접수대장</h2><p>출력일 ${today()} · 총 ${rows.length}건</p><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  $("reg").hidden=false;
+  $("reg").dataset.kind=k;
+  $("reg").innerHTML=`<div class="mh"><div class="tt"><div class="mt">${etc?"기타":"학교폭력"} 사안 접수대장</div><div class="ms">출력일 ${today()} · 총 ${rows.length}건</div></div><div class="btns"><button onclick="print()">인쇄 / PDF 저장</button><button class="x" aria-label="닫기" onclick="reg.close()">✕</button></div></div><div class="rb"><div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+  $("reg").showModal();
 });
+$("reg").onclick=e=>{if(e.target.id==="reg")$("reg").close()};
 const uid=()=>crypto.randomUUID();
 const need=()=>{if(live&&!user){alert("먼저 Google 로그인을 해주세요.");return true}};
 const run=(id,fn)=>$(id).onclick=async()=>{if(need())return;const b=$(id);b.disabled=true;try{await fn()}catch(e){alert("저장하지 못했습니다: "+e.message)}b.disabled=false};
 let editing,isNew;
 function paint(){
+  const et=kindOf(editing)==="etc";
+  $("mtT").textContent=editing.no||"새 사안 접수";
+  $("mtS").textContent=(et?"기타 사안":"학교폭력 사안")+(editing.victim?` · ${editing.victim}${!et&&editing.offender?" / "+editing.offender:""}`:"");
   if(isNew){$("ePr").innerHTML="<small>사안 정보를 저장하면 진행 체크를 시작할 수 있습니다.</small>";return}
   const {list,pr,n,next}=state(editing),etc=kindOf(editing)==="etc",nm=names(editing);
   $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=list.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",8:"#f5dc92",12:"#cfe6b8",16:"#d9ccf3",19:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>list.indexOf(i)<n).length}/${ids.length})</summary>${ids.map(i=>{const k=list.indexOf(i);return `<div class="step ${k<n?"ok":k===n?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${k<n?"checked":""} ${k===n||k===n-1?"":"disabled"}> ${i+1}. ${nm[i]}</label><small>${k<n?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
@@ -187,11 +254,13 @@ function openCase(c){
   editing=c;isNew=!c.no;const etc=kindOf(c)==="etc";
   const field=(id,label,v,type="text")=>`<label class="f">${label}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
   const area=(id,label,v,rows)=>`<label class="f">${label}<textarea id="${id}" rows="${rows}">${esc(v)}</textarea></label>`;
-  $("cdlg").innerHTML=`<details class="info" ${isNew?"open":""}><summary>사안 상세정보 ${esc(c.no)}</summary>`+field("eNo","사안번호",c.no)+field("eAt","접수일시",c.at,"datetime-local")+field("eV",etc?"관련 학생 (학년·반·이름)":"피해 학생 (학년·반·이름)",c.victim)+(etc?"":field("eO","가해 학생",c.offender))+area("eS",etc?"사안개요":"사건개요",c.summary,3)+area("eR",etc?"접수 내용":"신고 내용",c.report,5)+`<button class="go" id="eSave">사안 정보 저장</button></details><div id="ePr"></div>`+memoBox(c)+
-  (c.history?.length?`<details><summary>이전 진행 기록</summary>${c.history.map(h=>`<div>${h.date} ${esc(h.note)}</div>`).join("")}</details>`:"")+
-  `<div class="row"><button id="eClose">닫기</button>${!isNew&&etc?'<button class="go" id="eConv">학폭 사안으로 전환</button>':""}${isNew?"":delBtn("cases",c.id)}</div>`;
+  $("cdlg").innerHTML=`<div class="mh"><div class="tt"><div class="mt" id="mtT"></div><div class="ms" id="mtS"></div></div><button class="x" id="eX" aria-label="닫기">✕</button></div><div class="mbody"><details class="info" ${isNew?"open":""}><summary>사안 상세정보</summary><div class="g2">${field("eNo","사안번호",c.no)}${field("eAt","접수일시",c.at,"datetime-local")}</div>`+
+  (etc?field("eV","관련 학생 (학년·반·이름)",c.victim):`<div class="g2">${field("eV","피해 학생 (학년·반·이름)",c.victim)}${field("eO","가해 학생",c.offender)}</div>`)+
+  area("eS",etc?"사안개요":"사건개요",c.summary,3)+area("eR",etc?"접수 내용":"신고 내용",c.report,5)+`<button class="go" id="eSave">사안 정보 저장</button></details><div id="ePr"></div>`+memoBox(c)+
+  (c.history?.length?`<details class="info"><summary>이전 진행 기록</summary>${c.history.map(h=>`<div class="item">${esc(h.date)} ${esc(h.note)}</div>`).join("")}</details>`:"")+
+  `</div><div class="mfoot"><button id="eClose">닫기</button>${!isNew&&etc?'<button class="go" id="eConv">학폭 사안으로 전환</button>':""}${isNew?"":delBtn("cases",c.id)}</div>`;
   paint();$("cdlg").showModal();
-  $("eClose").onclick=()=>$("cdlg").close();
+  $("eClose").onclick=$("eX").onclick=()=>$("cdlg").close();
   if($("eConv"))$("eConv").onclick=async()=>{
     if(!confirm("학교폭력 사안으로 전환할까요? 진행 단계는 처음부터 시작하며, 기존 단계는 이전 기록에 남습니다."))return;
     const old=Object.entries(editing.prog||{}).filter(([,v])=>isOn(v)||v.note).map(([i,v])=>({date:(v.at||today()).slice(0,10),note:`[기타] ${ETC[i]} ${v.note||""}`}));
@@ -228,11 +297,11 @@ const G="https://generativelanguage.googleapis.com";
 const getKey=()=>{try{return localStorage.getItem("gkey")||""}catch{return ""}};
 $("keyBtn").onclick=()=>{
   const f=(id,l,v,t="text")=>`<label class="f">${l}<input id="${id}" type="${t}" value="${esc(v)}"></label>`;
-  $("set").innerHTML=`<h2>관리 설정</h2><p><small>설정은 이 기기에만 저장됩니다.</small></p>`+f("sKey","Gemini API 키",getKey(),"password")+f("sModel","AI 모델",cfg("model","gemini-3.8-flash"))+f("sDir","드라이브 폴더 이름",cfg("folder","생활상담부장 업무 보드"))+`<div class="row"><button class="go" id="sSave">저장</button><button id="sDrive">드라이브 연결·확인</button><button id="sAi">AI 키 확인</button><button id="sFb">Firebase 설정</button><button id="sClose">닫기</button></div><p id="sMsg"></p>`;
+  $("set").innerHTML=`<h2>관리 설정</h2><p><small>설정은 이 기기에만 저장됩니다.</small></p><p><b>드라이브 상태</b> <span id="sStat">${driveText()}</span><br><small>드라이브 연결은 약 1시간마다 만료되지만, 구글에 로그인된 상태라면 자동으로 갱신됩니다. 자동 갱신이 안 되면 상태바의 연결 버튼을 눌러 주세요.</small></p>`+f("sKey","Gemini API 키",getKey(),"password")+f("sModel","AI 모델",cfg("model","gemini-3.8-flash"))+f("sDir","드라이브 폴더 이름",cfg("folder","생활상담부장 업무 보드"))+`<div class="row"><button class="go" id="sSave">저장</button><button id="sDrive">드라이브 연결·확인</button><button id="sAi">AI 키 확인</button><button id="sFb">Firebase 설정</button><button id="sClose">닫기</button></div><p id="sMsg"></p>`;
   const keep=()=>{try{for(const [k,id] of [["gkey","sKey"],["model","sModel"],["folder","sDir"]])localStorage.setItem(k,$(id).value.trim());return true}catch{$("sMsg").textContent="저장하지 못했습니다."}};
   const test=fn=>async()=>{if(!keep())return;$("sMsg").textContent="확인 중";try{$("sMsg").textContent=await fn()}catch(e){$("sMsg").textContent="실패: "+e.message}};
   $("sSave").onclick=()=>{if(keep())$("sMsg").textContent="저장했습니다."};
-  $("sDrive").onclick=test(async()=>{if(!live||!user)throw new Error("먼저 Google 로그인을 해주세요.");await signIn();await folderId();return "드라이브 연결됨"});
+  $("sDrive").onclick=test(async()=>{if(!live||!user)throw new Error("먼저 Google 로그인을 해주세요.");await gisToken("");await folderId();$("sStat").textContent=driveText();return "드라이브 연결됨"});
   $("sAi").onclick=test(async()=>{await gem(`${G}/v1beta/models/${cfg("model","gemini-3.8-flash")}`);return "AI 키와 모델 확인됨"});
   $("sFb").onclick=setup;$("sClose").onclick=()=>$("set").close();$("set").showModal();
 };
@@ -261,7 +330,7 @@ async function process(memo,blobs){
       const f=memo.files.find(x=>x.name===name);
       const blob=blobs?.get(name)||await (await api(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`)).blob();
       const a=await transcribe(blob,name);
-      if(live){if(Date.now()>exp)await signIn();await upload(new File([`[요약]\n${a.summary}\n\n[전사문]\n${a.transcript}`],name+"_전사요약.txt",{type:"text/plain"}),await folderId()).catch(e=>alert("요약 파일의 드라이브 저장 실패: "+e.message))}
+      if(live){await driveEnsure();await upload(new File([`[요약]\n${a.summary}\n\n[전사문]\n${a.transcript}`],name+"_전사요약.txt",{type:"text/plain"}),await folderId()).catch(e=>alert("요약 파일의 드라이브 저장 실패: "+e.message))}
       memo.ai.push(a);memo.pending=memo.pending.filter(n=>n!==name);await put("memos",{...memo});
     }
     say("전사·요약을 저장했습니다.");
@@ -271,7 +340,7 @@ for(const [p,kind] of [["m","sv"],["em","etc"]])run(p+"Save",async()=>{
   const list=[...$(p+"File").files],text=$(p+"Text").value.trim();if(!text&&!list.length)return;
   const no=data.cases.find(c=>c.id===$(p+"Case").value)?.no,tag=no?`[${no}] `:"";
   let files=list.map(f=>({name:tag+f.name}));
-  if(live&&list.length){if(Date.now()>exp)await signIn();const dir=await folderId();files=[];for(const f of list){f.title=tag+f.name;files.push({...await upload(f,dir),name:f.title})}}
+  if(live&&list.length){await driveEnsure();const dir=await folderId();files=[];for(const f of list){f.title=tag+f.name;files.push({...await upload(f,dir),name:f.title})}}
   const audio=list.filter(isAudio);
   const memo={id:uid(),kind,at:Date.now(),date:today(),caseId:$(p+"Case").value,text,files,ai:[],pending:audio.map(f=>tag+f.name)};
   await put("memos",memo);$(p+"Text").value=$(p+"File").value="";
@@ -284,7 +353,7 @@ document.addEventListener("click",async e=>{
   if(!getKey())return alert("먼저 'AI 키'를 입력하세요.");
   if(!live)return alert("체험 모드에서는 파일이 저장되지 않아 다시 첨부해야 합니다.");
   e.target.disabled=true;e.target.textContent="처리 중";
-  if(Date.now()>exp)await signIn();
+  await driveEnsure();
   await process(data.memos.find(m=>m.id===id));
 });
 run("lSave",async()=>{if(!$("lText").value.trim())return;await put("logs",{id:uid(),date:$("lDate").value||today(),caseId:$("lCase").value,who:$("lWho").value,text:$("lText").value});$("lText").value=$("lWho").value="";alert("일지를 저장했습니다.")});
@@ -316,12 +385,15 @@ if(!live){
   const ref=(t,id)=>fb.doc(db,"users",user.uid,t,id);
   put=(t,o)=>fb.setDoc(ref(t,o.id),o);del=(t,id)=>fb.deleteDoc(ref(t,id));
   let stops=[];
+  $("drv").onclick=async()=>{try{await gisToken("")}catch(e){alert("드라이브 연결 실패: "+e.message)}};
   $("login").onclick=()=>user?fb.signOut(auth):signIn().catch(e=>{alert("로그인 실패 ("+e.code+")\n"+(HELP[e.code]||e.message));if(/api-key/.test(e.code))setup()});
   fb.onAuthStateChanged(auth,u=>{
     user=u;stops.forEach(s=>s());stops=[];Object.keys(data).forEach(k=>data[k]=[]);
-    $("state").textContent=u?u.email:"로그인 필요";$("login").textContent=u?"로그아웃":"Google 로그인";
+    $("state").textContent=u?u.email:"로그인 필요";
+    if(u&&!token){try{const x=JSON.parse(sessionStorage.getItem(TK)||"null");if(x&&x.e>Date.now())setTok(x.t,x.e);else setTok("",0)}catch{setTok("",0)}}
+    if(u&&!driveOn())setTimeout(autoRenew,800);$("login").textContent=u?"로그아웃":"Google 로그인";
     if(u)stops=Object.keys(data).map(k=>fb.onSnapshot(fb.collection(db,"users",u.uid,k),s=>{data[k]=s.docs.map(x=>x.data());render()},e=>alert("불러오기 실패: "+e.message)));
-    else token="",exp=0;
+    else setTok("",0);
     render();
   });
 }
