@@ -118,7 +118,7 @@ function render(){
   caseList("cases","sv");caseList("eCases","etc");
   const taskRow=t=>{const d=Math.round((new Date(t.date)-new Date(today()))/864e5),done=t.status==="완료",late=d<0&&!done;
     const md=esc((t.date||"").slice(5).replace("-","/")),dd=done||isNaN(d)?"":d===0?" · D-day":d>0?` · D-${d}`:` · D+${-d}`;
-    return `<div class="item row tk"><span class="nm" title="${esc(t.name)}">${esc(t.name)}<small class="${late?"late":""}">${md}${dd}</small></span><select data-status="${esc(t.id)}">${["예정","진행 중","완료"].map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select>${delBtn("tasks",t.id)}</div>`};
+    return `<div class="item row tk"><span class="nm" title="${esc(t.name)}">${esc(t.name)}<small class="${late?"late":""}">${md}${dd}</small></span><select data-status="${esc(t.id)}">${["예정","진행 중","완료"].map(s=>`<option ${s===t.status?"selected":""}>${s}</option>`).join("")}</select><button class="ic" style="color:#3d524d" data-tedit="${esc(t.id)}" title="수정" aria-label="수정">✎</button>${delBtn("tasks",t.id)}</div>`};
   const tWas=$("tasks").querySelector(".fin")?.open,openT=data.tasks.filter(t=>t.status!=="완료").sort((a,b)=>a.date.localeCompare(b.date)),doneT=data.tasks.filter(t=>t.status==="완료").sort((a,b)=>b.date.localeCompare(a.date));
   $("tasks").innerHTML=(openT.map(taskRow).join("")||`<small>${doneT.length?"진행 중인 업무가 없습니다.":"교육이나 업무를 예정일과 함께 추가하세요."}</small>`)+(doneT.length?`<details class="fin" ${tWas?"open":""}><summary>완료 ${doneT.length}건</summary>${doneT.map(taskRow).join("")}</details>`:"");
   const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
@@ -314,3 +314,25 @@ if(!live){
     render();
   });
 }
+
+// 교육·업무 수정 창
+const tdlg=document.body.appendChild(document.createElement("dialog"));
+tdlg.id="tdlg";tdlg.style.width="min(420px,94vw)";
+tdlg.innerHTML=`<h2 style="margin:0 0 12px">업무 수정</h2>
+<label>업무명<input id="teName" style="display:block;width:100%;box-sizing:border-box;margin:4px 0 10px"></label>
+<label>예정일<input type="date" id="teDate" style="display:block;width:100%;box-sizing:border-box;margin:4px 0 10px"></label>
+<label>진행 현황<select id="teStatus" style="display:block;width:100%;margin:4px 0 14px"><option>예정</option><option>진행 중</option><option>완료</option></select></label>
+<div class="acts"><button id="teCancel">취소</button><button class="go" id="teSave">저장</button></div>`;
+let teId=null;
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-tedit]");if(!b||need())return;
+  const t=data.tasks.find(x=>x.id===b.dataset.tedit);if(!t)return;
+  teId=t.id;$("teName").value=t.name;$("teDate").value=t.date;$("teStatus").value=t.status;tdlg.showModal();
+});
+$("teCancel").onclick=()=>tdlg.close();
+run("teSave",async()=>{
+  const name=$("teName").value.trim(),date=$("teDate").value,t=data.tasks.find(x=>x.id===teId);
+  if(!name||!date)return alert("업무명과 예정일을 입력하세요.");
+  if(!t){tdlg.close();return alert("이미 삭제된 업무입니다.")}
+  await put("tasks",{...t,name,date,status:$("teStatus").value});tdlg.close();
+});
