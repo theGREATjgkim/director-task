@@ -17,7 +17,7 @@ const state=c=>{const list=route(c),pr=c.prog||{};let n=0;while(n<list.length&&i
 const now=()=>new Date().toLocaleString("sv-SE").slice(0,16).replace(" ","T");
 const setStep=(c,i,v)=>({...c,prog:{...c.prog,[i]:{note:"",...c.prog?.[i],...v}}});
 const check=(c,i,on)=>setStep(c,i,{done:on,na:false,v:false,g:false,at:on?now():"",date:""});
-const data={cases:[],memos:[],tasks:[],logs:[]};
+const data={cases:[],memos:[],tasks:[]};
 const onFile=location.protocol==="file:";
 const readCfg=t=>Object.fromEntries(["apiKey","authDomain","projectId","appId"].map(k=>[k,(t.match(new RegExp(k+`["']?\\s*:\\s*["']([^"']+)`))||[])[1]||""]));
 if(!firebaseConfig.apiKey)try{Object.assign(firebaseConfig,readCfg(localStorage.getItem("fbcfg")||""))}catch{}
@@ -259,6 +259,7 @@ for(const [p,kind] of [["m","sv"],["em","etc"]])run(p+"Save",async()=>{
   if(!getKey())return alert("메모는 저장했습니다. 전사하려면 'AI 키'를 입력한 뒤 저장된 메모에서 다시 시도하세요.");
   await process(memo,new Map(audio.map(f=>[tag+f.name,f])));
 });
+$("dFilter").onchange=render;
 document.addEventListener("click",async e=>{
   const id=e.target.dataset.retry;if(!id)return;
   if(!getKey())return alert("먼저 'AI 키'를 입력하세요.");
@@ -267,11 +268,9 @@ document.addEventListener("click",async e=>{
   await driveEnsure();
   await process(data.memos.find(m=>m.id===id));
 });
-run("lSave",async()=>{if(!$("lText").value.trim())return;await put("logs",{id:uid(),date:$("lDate").value||today(),caseId:$("lCase").value,who:$("lWho").value,text:$("lText").value});$("lText").value=$("lWho").value="";alert("일지를 저장했습니다.")});
 
 const open=(t,title)=>{view=t;$("dlg").dataset.kind=t==="logs"?"log":memoKind;$("dTitle").textContent=title;$("dFilter").value="";render();$("dlg").showModal()};
 for(const [id,k,t] of [["mView","sv","학교폭력 메모"],["emView","etc","기타 메모"]])$(id).onclick=()=>{memoKind=k;$("dFilter").dataset.kind=k;open("memos",t)};
-$("lView").onclick=()=>{delete $("dFilter").dataset.kind;open("logs","저장된 상담일지")};$("dFilter").onchange=render;
 document.addEventListener("click",async e=>{
   const o=e.target.dataset.open,d=e.target.closest("[data-del]")?.dataset.del;
   if(o)openCase(data.cases.find(x=>x.id===o));
@@ -283,7 +282,6 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("change",e=>{const id=e.target.dataset.status;if(id)put("tasks",{...data.tasks.find(t=>t.id===id),status:e.target.value})});
 
-$("lDate").value=today();
 $("dClose").onclick=()=>$("dlg").close();
 if(!live){
   try{Object.assign(data,JSON.parse(sessionStorage.getItem("board")))}catch{}
@@ -311,6 +309,7 @@ if(!live){
     if(u&&!driveOn())setTimeout(autoRenew,800);$("login").textContent=u?"로그아웃":"Google 로그인";
     if(u)stops=Object.keys(data).map(k=>fb.onSnapshot(fb.collection(db,"users",u.uid,k),s=>{data[k]=s.docs.map(x=>x.data());render()},e=>alert("불러오기 실패: "+e.message)));
     else setTok("",0);
+    document.dispatchEvent(new CustomEvent("memo-auth",{detail:u&&{fb,db,uid:u.uid}}));
     render();
   });
 }

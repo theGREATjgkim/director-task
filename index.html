@@ -129,6 +129,10 @@ main .item{border-radius:var(--rad)}
 input[type=checkbox]{accent-color:var(--a,#1f5c4a)}
 #set{--a:var(--side)}#ndlg{--a:var(--side)}
 #set .row button,#ndlg button{border-radius:var(--rad)}
+#wm{--a:#1f5c4a;width:min(1000px,96vw);height:92vh;max-height:92vh;padding:0}#wm[open]{display:flex;flex-direction:column}
+#wm .mbody{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}#wmText{flex:1;resize:none;line-height:1.7;font-size:16px}
+#wm .mfoot{justify-content:space-between}
+.top>.row{margin:0}
 </style></head><body>
 <header><div class="hd"><div class="bars"><i></i><i></i><i></i></div><h1>생활상담부장 업무 보드</h1><div id="hDate"></div></div><div id="cnt"></div><div class="hf"><span id="state"></span><button id="drv" type="button" hidden></button><button id="keyBtn">관리 설정</button><button id="login">Google 로그인</button></div></header>
 <main>
@@ -143,14 +147,16 @@ input[type=checkbox]{accent-color:var(--a,#1f5c4a)}
  <div class="row"><input type="file" id="emFile" multiple accept="image/*,audio/*,video/*,.m4a,.mp3,.wav,.aac,.amr,.ogg,.flac"><button class="go" id="emSave">메모 저장</button></div><small id="emState">음성파일은 저장 후 자동으로 전사·요약합니다.</small></section>
 <section><div class="top"><h2>교육·업무 진행 현황</h2></div>
  <div class="row"><input id="tName" class="grow" placeholder="업무명"><input type="date" id="tDate"><button class="go" id="tAdd">업무 추가</button></div><div id="tasks"></div></section>
-<section><div class="top"><h2>상담일지</h2><button id="lView">저장된 일지 보기</button></div>
- <div class="row"><input type="date" id="lDate"><select id="lCase" class="caseSel grow"></select></div>
- <div class="row"><input id="lWho" class="grow" placeholder="상담 대상 (이니셜 권장)"></div>
- <textarea id="lText" placeholder="상담 내용 및 후속 조치"></textarea><button class="go" id="lSave">일지 저장</button></section>
+<section><div class="top"><h2>업무 메모</h2><div class="row"><button type="button" id="wmTrash">휴지통</button><button type="button" id="wmNew">새 메모</button></div></div>
+ <div class="row"><input type="search" id="wmQ" class="grow" placeholder="제목·내용 검색" aria-label="메모 검색"></div><div id="wmList"></div></section>
 </main>
 <dialog id="dlg"><div class="mh"><div class="tt"><div class="mt" id="dTitle"></div><div class="ms" id="dSub"></div></div><button class="x" id="dClose" aria-label="닫기">✕</button></div><div class="mbody"><div class="row"><select id="dFilter" class="caseSel grow"></select></div><div id="dList"></div></div></dialog>
 
+<dialog id="wm"><div class="mh"><div class="tt"><div class="mt">업무 메모</div><div class="ms" id="wmState"></div></div><button type="button" class="x" id="wmClose" aria-label="닫기">✕</button></div>
+<div class="mbody"><input id="wmTitle" placeholder="제목" aria-label="제목"><textarea id="wmText" maxlength="200000" placeholder="내용을 입력하세요" aria-label="내용"></textarea></div>
+<div class="mfoot"><button type="button" id="wmDel">휴지통으로</button><button type="button" class="go" id="wmDone">닫기</button></div></dialog>
 <dialog id="set"></dialog><dialog id="reg"></dialog><dialog id="cdlg"></dialog><dialog id="ndlg"></dialog>
 
 <script src="config.js"></script>
-<script type="module" src="app.js?v=20261222a"></script></body></html>
+<script src="memo.js?v=2" defer></script>
+<script type="module" src="app.js?v=20261222b"></script></body></html>
