@@ -13,7 +13,11 @@ const kindOf=x=>x.kind||"sv";
 const names=c=>kindOf(c)==="etc"?ETC:STEPS;
 const route=c=>names(c).map((_,i)=>i).filter(i=>!(kindOf(c)==="sv"&&c.self&&i>=16&&i<19));
 const isOn=x=>!!(x&&(x.done||x.na||(x.v&&x.g)));
-const state=c=>{const list=route(c),pr=c.prog||{};let n=0;while(n<list.length&&isOn(pr[list[n]]))n++;return {list,pr,n,next:list[n]}};
+// 13·14번(관계조정 신청서·학교장 자체해결 동의서)은 체크하지 않아도 다음 단계로 진행
+const isOpt=(c,i)=>kindOf(c)==="sv"&&(i===12||i===13);
+const state=c=>{const all=route(c),pr=c.prog||{};let pos=all.findIndex(i=>!isOpt(c,i)&&!isOn(pr[i]));if(pos<0)pos=all.length;
+  const list=all.filter((i,k)=>k>=pos||!isOpt(c,i)||isOn(pr[i])),done=list.filter(i=>isOn(pr[i]));
+  return {all,list,pr,pos,n:done.length,last:done.length?done[done.length-1]:null,next:all[pos]}};
 const now=()=>new Date().toLocaleString("sv-SE").slice(0,16).replace(" ","T");
 const setStep=(c,i,v)=>({...c,prog:{...c.prog,[i]:{note:"",...c.prog?.[i],...v}}});
 const check=(c,i,on)=>setStep(c,i,{done:on,na:false,v:false,g:false,at:on?now():"",date:""});
@@ -100,7 +104,7 @@ const caseName=id=>data.cases.find(c=>c.id===id)?.no||"사안 미지정";
 const TRASH='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>';
 const delBtn=(t,id)=>`<button class="ic" data-del="${esc(t)}|${esc(id)}" title="삭제" aria-label="삭제">${TRASH}</button>`;
 function caseCard(c){
-  const {list,pr,n,next}=state(c),nm=names(c),last=n?list[n-1]:null;
+  const {list,pr,n,next,last}=state(c),nm=names(c);
   const who=kindOf(c)==="etc"?c.victim||"-":`${c.victim||"-"} / ${c.offender||"-"}`;
   const top=`<div class="cl"><span class="one"><b>${esc(c.no)}</b> · ${esc(who)}</span><button class="sm" data-open="${esc(c.id)}">상세</button></div>`;
   if(next===undefined)return `<div class="item cs" data-card="${esc(c.id)}">${top}</div>`;
@@ -136,7 +140,7 @@ document.addEventListener("click",e=>{
   if(e.target.dataset.regclose!==undefined)return $("reg").close();
   const k=e.target.dataset.reg;if(!k)return;
   const etc=k==="etc",head=["연번","사안번호","접수일시",etc?"관련 학생":"피해 학생",...(etc?[]:["가해 학생"]),"개요","접수·신고 내용","진행 상황"];
-  const rows=data.cases.filter(c=>kindOf(c)===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")).map((c,i)=>{const {list,n,next}=state(c);return [i+1,c.no,(c.at||"").replace("T"," "),c.victim,...(etc?[]:[c.offender]),c.summary,c.report,next===undefined?"완료":n?`${names(c)[list[n-1]]} (${n}/${list.length})`:"접수 전"]});
+  const rows=data.cases.filter(c=>kindOf(c)===k).sort((a,b)=>(a.at||"").localeCompare(b.at||"")).map((c,i)=>{const {list,n,next,last}=state(c);return [i+1,c.no,(c.at||"").replace("T"," "),c.victim,...(etc?[]:[c.offender]),c.summary,c.report,next===undefined?"완료":n?`${names(c)[last]} (${n}/${list.length})`:"접수 전"]});
   $("reg").dataset.kind=k;
   $("reg").innerHTML=`<div class="mh"><div class="tt"><div class="mt">${etc?"기타":"학교폭력"} 사안 접수대장</div><div class="ms">출력일 ${today()} · 총 ${rows.length}건</div></div><div class="btns"><button data-print>인쇄 / PDF 저장</button><button class="x" aria-label="닫기" data-regclose>✕</button></div></div><div class="rb"><div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
   $("reg").showModal();
@@ -151,8 +155,8 @@ function paint(){
   $("mtT").textContent=editing.no||"새 사안 접수";
   $("mtS").textContent=(et?"기타 사안":"학교폭력 사안")+(editing.victim?` · ${editing.victim}${!et&&editing.offender?" / "+editing.offender:""}`:"");
   if(isNew){$("ePr").innerHTML="<small>사안 정보를 저장하면 진행 체크를 시작할 수 있습니다.</small>";return}
-  const {list,pr,n,next}=state(editing),etc=kindOf(editing)==="etc",nm=names(editing);
-  $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=list.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",8:"#f5dc92",12:"#cfe6b8",16:"#d9ccf3",19:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>list.indexOf(i)<n).length}/${ids.length})</summary>${ids.map(i=>{const k=list.indexOf(i);return `<div class="step ${k<n?"ok":k===n?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${k<n?"checked":""} ${k===n||k===n-1?"":"disabled"}> ${i+1}. ${nm[i]}</label><small>${k<n?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
+  const {all,list,pr,pos,n,next}=state(editing),etc=kindOf(editing)==="etc",nm=names(editing);
+  $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=all.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",8:"#f5dc92",12:"#cfe6b8",16:"#d9ccf3",19:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>isOn(pr[i])).length}/${ids.filter(i=>list.includes(i)).length})</summary>${ids.map(i=>{const k=all.indexOf(i),on=isOn(pr[i]),opt=isOpt(editing,i),can=opt?on||k<=pos:k===pos||(on&&!all.slice(k+1).some(j=>!isOpt(editing,j)&&isOn(pr[j])));return `<div class="step ${on?"ok":k===pos?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${on?"checked":""} ${can?"":"disabled"}> ${i+1}. ${nm[i]}${opt?" <small>(생략 가능)</small>":""}</label><small>${on?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
 }
 function memoBox(c){
   const m=data.memos.filter(x=>x.caseId===c.id).sort((a,b)=>(b.at||0)-(a.at||0));
