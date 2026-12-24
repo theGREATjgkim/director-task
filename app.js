@@ -6,7 +6,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const today=()=>new Date().toLocaleDateString("sv-SE");
 const paintDate=()=>{const e=$("hDate");if(e)e.textContent=new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})};
 const okLink=u=>/^https:\/\/(drive|docs)\.google\.com\//.test(u||"");
-const STEPS=["접수대장 기록","피·가해 학생 상태확인","긴급조치 통보문 교부","학교장 보고","학생작성 확인서","학부모작성 확인서","보호자 통보","피·가해 학생 분리 조치","교육지원청 유선 보고","조사일정 통보","교육지원청 공문 발송","조사일정 안내","사안조사 완료","관계조정 신청서 및 동의서 제출","학교장 자체해결 동의서","전담기구 회의 개최","전담기구 결과 보고","심의위원회 요청 공문 발송","심의위원회 개최 공문 접수","심의위원회 조치결과 공문 접수","조치완료","종결"];
+const STEPS=["접수대장 기록","피·가해 학생 상태확인","긴급조치 통보문 교부","학교장 보고","학생작성 확인서","보호자 통보","학부모작성 확인서","피·가해 학생 분리 조치","교육지원청 유선 보고","조사일정 통보","교육지원청 공문 발송","조사일정 안내","사안조사 완료","관계조정 신청서 및 동의서 제출","학교장 자체해결 동의서","전담기구 회의 개최","전담기구 결과 보고","심의위원회 요청 공문 발송","심의위원회 개최 공문 접수","심의위원회 조치결과 공문 접수","조치완료","종결"];
 const PHASES=[["접수·초기대응",0,9],["사안조사",9,13],["관계조정·전담기구",13,17],["심의위원회",17,20],["조치·종결",20,22]];
 const ETC=["접수","사실확인","학부모 통보","종결"];
 const kindOf=x=>x.kind||"sv";
@@ -16,13 +16,23 @@ const isOn=x=>!!(x&&(x.done||x.na||(x.v&&x.g)));
 // 14·15번(관계조정 신청서·학교장 자체해결 동의서)은 체크하지 않아도 다음 단계로 진행
 const isOpt=(c,i)=>kindOf(c)==="sv"&&(i===13||i===14);
 // 3번 "긴급조치 통보문 교부" 추가(2026-12-24): 기존 학폭 사안의 완료 기록을 한 칸 뒤로 이동
-const VER=2;
-const migrate=c=>{
-  if(kindOf(c)!=="sv"||c.ver===VER)return c;
+const VER=3;
+// 2판: 3번 "긴급조치 통보문 교부" 추가
+const toV2=c=>{
+  if(c.ver>=2)return c;
   const prog=Object.fromEntries(Object.entries(c.prog||{}).map(([i,v])=>[+i>=2?+i+1:+i,v]));
   // 이미 종결까지 마친 사안은 새 단계 때문에 다시 열리지 않도록 처리
   if(route(c).every(i=>i===2||isOpt(c,i)||isOn(prog[i])))prog[2]={note:"단계 추가 전에 완료된 사안",done:false,na:true,at:""};
-  return {...c,prog,ver:VER};
+  return {...c,prog,ver:2};
+};
+// 3판: "보호자 통보"를 6번으로, "학부모작성 확인서"를 7번으로 (완료 기록도 함께 이동)
+const migrate=c=>{
+  if(kindOf(c)!=="sv"||c.ver>=VER)return c;
+  const v2=toV2(c),prog={...v2.prog},a=prog[5],b=prog[6];
+  delete prog[5];delete prog[6];
+  if(b)prog[5]=b;
+  if(a)prog[6]=a;
+  return {...v2,prog,ver:VER};
 };
 const state=c=>{const all=route(c),pr=c.prog||{};let pos=all.findIndex(i=>!isOpt(c,i)&&!isOn(pr[i]));if(pos<0)pos=all.length;
   const list=all.filter((i,k)=>k>=pos||!isOpt(c,i)||isOn(pr[i])),done=list.filter(i=>isOn(pr[i]));
