@@ -1,0 +1,22 @@
+{
+  "name": "생활상담부장 업무 보드",
+  "short_name": "생활",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#005b26",
+  "icons": [
+    {
+      "src": "icon-plain-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-plain.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
