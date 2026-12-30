@@ -6,17 +6,17 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const today=()=>new Date().toLocaleDateString("sv-SE");
 const paintDate=()=>{const e=$("hDate");if(e)e.textContent=new Date().toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"long"})};
 const okLink=u=>/^https:\/\/(drive|docs)\.google\.com\//.test(u||"");
-const STEPS=["접수대장 기록","피·가해 학생 상태확인","긴급조치 통보문 교부","학교장 보고","학생작성 확인서","보호자 통보","학부모작성 확인서","피·가해 학생 분리 조치","교육지원청 유선 보고 및 조사 일정 조정","사안접수 보고서 발송","교육청과 조사일정 조율","교육청 공문 접수","학생/학부모에게 조사일정 안내","사안조사 완료","관계조정 신청서 및 동의서 제출","학교장 자체해결 동의서","전담기구 회의 개최","전담기구 결과 보고","심의위원회 요청 공문 발송","심의위원회 개최 공문 접수","심의위원회 조치결과 공문 접수","조치완료","종결"];
-const PHASES=[["접수·초기대응",0,10],["사안조사",10,14],["관계조정·전담기구",14,18],["심의위원회",18,21],["조치·종결",21,23]];
+const STEPS=["접수대장 기록","피·가해 학생 상태확인","긴급조치 통보문 교부","학교장 보고","학생작성 확인서","보호자 통보","학부모작성 확인서","피·가해 학생 분리 조치","교육지원청 유선 보고 및 조사 일정 조정","사안접수 보고서 발송","교육청 공문 접수","학생/학부모에게 조사일정 안내","사안조사 완료","관계조정 신청서 및 동의서 제출","학교장 자체해결 동의서","전담기구 회의 개최","전담기구 결과 보고","심의위원회 요청 공문 발송","심의위원회 개최 공문 접수","심의위원회 조치결과 공문 접수","조치완료","종결"];
+const PHASES=[["접수·초기대응",0,10],["사안조사",10,13],["관계조정·전담기구",13,17],["심의위원회",17,20],["조치·종결",20,22]];
 const ETC=["접수","사실확인","학부모 통보","종결"];
 const kindOf=x=>x.kind||"sv";
 const names=c=>kindOf(c)==="etc"?ETC:STEPS;
-const route=c=>names(c).map((_,i)=>i).filter(i=>!(kindOf(c)==="sv"&&c.self&&i>=18&&i<21));
+const route=c=>names(c).map((_,i)=>i).filter(i=>!(kindOf(c)==="sv"&&c.self&&i>=17&&i<20));
 const isOn=x=>!!(x&&(x.done||x.na||(x.v&&x.g)));
-// 7번(학부모작성 확인서)·15·16번(관계조정 신청서·학교장 자체해결 동의서)은 체크하지 않아도 다음 단계로 진행
-const isOpt=(c,i)=>kindOf(c)==="sv"&&(i===6||i===14||i===15);
+// 7번(학부모작성 확인서)·14·15번(관계조정 신청서·학교장 자체해결 동의서)은 체크하지 않아도 다음 단계로 진행
+const isOpt=(c,i)=>kindOf(c)==="sv"&&(i===6||i===13||i===14);
 // 단계 구성이 바뀔 때마다 판 번호를 올리고, 이전 판의 완료 기록을 새 번호로 옮김
-const VER=4;
+const VER=5;
 // 2·3판(22단계) 기준의 진행 경로. 이전 판 변환에만 사용하므로 바꾸지 않음
 const route22=c=>[...Array(22).keys()].filter(i=>!(c.self&&i>=17&&i<20));
 // 2판: 3번 "긴급조치 통보문 교부" 추가
@@ -38,11 +38,19 @@ const toV3=c=>{
 };
 // 4판: 10번 "사안접수 보고서 발송" 추가 (기존 10번 이후 기록은 한 칸 뒤로)
 const toV4=c=>{
+  if(c.ver>=4)return c;
   const old=c.prog||{},prog=Object.fromEntries(Object.entries(old).map(([i,v])=>[+i>=9?+i+1:+i,v]));
   if(route22(c).every(i=>[6,13,14].includes(i)||isOn(old[i])))prog[9]={note:"단계 추가 전에 완료된 사안",done:false,na:true,at:""};
   return {...c,prog,ver:4};
 };
-const migrate=c=>kindOf(c)!=="sv"||c.ver>=VER?c:toV4(toV3(c));
+// 5판: 11번 "교육청과 조사일정 조율" 삭제 (9번과 중복). 이후 기록은 한 칸 앞으로, 11번에 남긴 기록은 이전 진행 기록으로 옮김
+const toV5=c=>{
+  if(c.ver>=5)return c;
+  const old=c.prog||{},x=old[10],prog=Object.fromEntries(Object.entries(old).filter(([i])=>+i!==10).map(([i,v])=>[+i>10?+i-1:+i,v]));
+  const kept=x&&(isOn(x)||x.note)?[{date:show(x.at||x.date),note:`[삭제된 11번 단계: 조사일정 통보·조율] ${isOn(x)?"완료":"미완료"}${x.note?" · "+x.note:""}`}]:[];
+  return {...c,prog,...(kept.length?{history:[...(c.history||[]),...kept]}:{}),ver:5};
+};
+const migrate=c=>kindOf(c)!=="sv"||c.ver>=VER?c:toV5(toV4(toV3(c)));
 const state=c=>{const all=route(c),pr=c.prog||{};let pos=all.findIndex(i=>!isOpt(c,i)&&!isOn(pr[i]));if(pos<0)pos=all.length;
   const list=all.filter((i,k)=>k>=pos||!isOpt(c,i)||isOn(pr[i])),done=list.filter(i=>isOn(pr[i]));
   return {all,list,pr,pos,n:done.length,last:done.length?done[done.length-1]:null,next:all[pos]}};
@@ -198,7 +206,7 @@ function paint(){
   if(isNew){$("ePr").innerHTML="<small>사안 정보를 저장하면 진행 체크를 시작할 수 있습니다.</small>";return}
   if($("eLog")){$("eLog").hidden=false;$("eLog").innerHTML=`<summary>기록 이력 (${editing.log?.length||0}건)</summary>${logHtml(editing)}`}
   const {all,list,pr,pos,n,next}=state(editing),etc=kindOf(editing)==="etc",nm=names(editing);
-  $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=all.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",10:"#f5dc92",14:"#cfe6b8",18:"#d9ccf3",21:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>isOn(pr[i])).length}/${ids.filter(i=>list.includes(i)).length})</summary>${ids.map(i=>{const k=all.indexOf(i),on=isOn(pr[i]),opt=isOpt(editing,i),can=opt?on||k<=pos:k===pos||(on&&!all.slice(k+1).some(j=>!isOpt(editing,j)&&isOn(pr[j])));return `<div class="step ${on?"ok":k===pos?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${on?"checked":""} ${can?"":"disabled"}> ${i+1}. ${nm[i]}${opt?" <small>(생략 가능)</small>":""}</label><small>${on?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
+  $("ePr").innerHTML=`<p><b>진행 현황 ${n}/${list.length}</b>${etc?"":`<br><label><input type="checkbox" id="eSelf" ${editing.self?"checked":""}> 학교장 자체해결 사안 (심의위원회 단계 제외)</label>`}</p>`+(etc?[["처리 단계",0,4]]:PHASES).map(([name,a,b])=>{const ids=all.filter(i=>i>=a&&i<b);if(!ids.length)return "";return `<details class="ph" style="--c:${{0:"#f9c9b6",10:"#f5dc92",13:"#cfe6b8",17:"#d9ccf3",20:"#cfe8f7"}[a]}" ${ids.includes(next)?"open":""}><summary>${name} (${ids.filter(i=>isOn(pr[i])).length}/${ids.filter(i=>list.includes(i)).length})</summary>${ids.map(i=>{const k=all.indexOf(i),on=isOn(pr[i]),opt=isOpt(editing,i),can=opt?on||k<=pos:k===pos||(on&&!all.slice(k+1).some(j=>!isOpt(editing,j)&&isOn(pr[j])));return `<div class="step ${on?"ok":k===pos?"cur":""}"><label><input type="checkbox" data-chk="${i}" ${on?"checked":""} ${can?"":"disabled"}> ${i+1}. ${nm[i]}${opt?" <small>(생략 가능)</small>":""}</label><small>${on?esc((pr[i].at||pr[i].date||"").replace("T"," ")):""}</small><button data-note="${i}">${pr[i]?.note?"기록 ●":"기록"}</button></div>`}).join("")}</details>`}).join("");
 }
 function memoBox(c){
   const m=data.memos.filter(x=>x.caseId===c.id).sort((a,b)=>(b.at||0)-(a.at||0));
