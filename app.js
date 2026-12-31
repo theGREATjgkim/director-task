@@ -175,8 +175,8 @@ function render(){
   const tWas=$("tasks").querySelector(".fin")?.open,openT=data.tasks.filter(t=>t.status!=="완료").sort((a,b)=>a.date.localeCompare(b.date)),doneT=data.tasks.filter(t=>t.status==="완료").sort((a,b)=>b.date.localeCompare(a.date));
   $("tasks").innerHTML=(openT.map(taskRow).join("")||`<small>${doneT.length?"진행 중인 업무가 없습니다.":"교육이나 업무를 예정일과 함께 추가하세요."}</small>`)+(doneT.length?`<details class="fin" ${tWas?"open":""}><summary>완료 ${doneT.length}건</summary>${doneT.map(taskRow).join("")}</details>`:"");
   const left=k=>data.cases.filter(c=>kindOf(c)===k&&state(c).next!==undefined).length;
-  const pill=(l,n)=>`<div class="pr"><span>${l}</span><b>${n}</b></div>`;
-  $("cnt").innerHTML=pill("학교폭력 진행",left("sv"))+pill("기타사안 진행",left("etc"))+pill("남은 업무",data.tasks.filter(t=>t.status!=="완료").length);
+  const pill=(l,n,go)=>`<button type="button" class="pr" data-go="${go}"><span>${l}</span><b>${n}</b></button>`;
+  $("cnt").innerHTML=pill("학교폭력 진행",left("sv"),"cases")+pill("기타사안 진행",left("etc"),"eCases")+pill("남은 업무",data.tasks.filter(t=>t.status!=="완료").length,"tasks");
   paintDate();
   const f=$("dFilter").value;
   const L=data[view].filter(x=>(!f||x.caseId===f)&&(view!=="memos"||kindOf(x)===memoKind)).sort((a,b)=>b.date.localeCompare(a.date));
@@ -194,6 +194,11 @@ document.addEventListener("click",e=>{
   $("reg").innerHTML=`<div class="mh"><div class="tt"><div class="mt">${etc?"기타":"학교폭력"} 사안 접수대장</div><div class="ms">출력일 ${today()} · 총 ${rows.length}건</div></div><div class="btns"><button data-print>인쇄 / PDF 저장</button><button class="x" aria-label="닫기" data-regclose>✕</button></div></div><div class="rb"><div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
   $("reg").showModal();
 });
+// 헤더의 건수를 누르면 해당 카드로 이동
+$("cnt").onclick=e=>{
+  const id=e.target.closest("[data-go]")?.dataset.go,s=id&&$(id).closest("section");if(!s)return;
+  s.scrollTop=0;s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});
+};
 $("reg").onclick=e=>{if(e.target.id==="reg")$("reg").close()};
 const uid=()=>crypto.randomUUID();
 const need=()=>{if(live&&!user){alert("먼저 Google 로그인을 해주세요.");return true}};
